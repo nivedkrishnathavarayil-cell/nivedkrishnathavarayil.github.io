@@ -52,6 +52,16 @@ export const esc = (s = '') =>
 export const SEL = `<span class="sel"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${C.LOOP}"/></svg></span>`;
 export const SELW = `<span class="sel"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${C.WIDE}"/></svg></span>`;
 
+/* The picture behind a post's card. A cover that is a designed share card (its own headline baked in)
+   would print a second title under the card's, so such a post names a clean still in cover.card, or
+   sets cover.card to false for a plain colour card. */
+export const cardImg = (p) => {
+  const c = p && p.cover;
+  if (!c || c.card === false) return null;
+  return typeof c.card === 'string' ? c.card : c.src;
+};
+export const cardPos = (p) => (p && p.cover && typeof p.cover.card !== 'string' ? p.cover.pos : undefined);
+
 /* Press coverage: one list (src/data/press.json) feeds the home Press section and /press/ */
 const h = (t = '') => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const pressHTML = (list) =>

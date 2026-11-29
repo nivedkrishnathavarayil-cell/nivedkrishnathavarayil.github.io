@@ -140,7 +140,8 @@ const qio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)restar
 /* ---------- end credits ---------- */
 const ewm=$('#endwm');
 function fitEnd(){ewm.style.fontSize='100px';ewm.style.display='inline-block';const w=ewm.getBoundingClientRect().width;ewm.style.display='';ewm.style.fontSize=Math.min(100*ewm.clientWidth*.92/w,300)+'px'}
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitEnd);addEventListener('resize',fitEnd);
+let endRW=innerWidth;
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitEnd);addEventListener('resize',()=>{if(innerWidth!==endRW){endRW=innerWidth;fitEnd()}});
 $('#again').addEventListener('click',()=>window.replayOpening());
 
 /* ---------- menu ---------- */
@@ -161,64 +162,87 @@ const syncFeed=()=>{if(stageOn&&feedWant){if(!fv.getAttribute('src')&&fv.dataset
 new IntersectionObserver(es=>es.forEach(e=>{stageOn=e.isIntersecting;if(stageOn)cine.play().catch(()=>{});else cine.pause();syncFeed()})).observe($('#stage'));
 fv.pause();
 
-/* ---------- hero reframe ---------- */
+/* ---------- hero reframe ----------
+   The frame never changes size while you scroll. It is cropped with a clip-path and the films
+   inside are moved and scaled with transforms, so a scroll only moves layers the graphics chip
+   already holds. (Changing width and height every frame made phones re-lay out the page and
+   re-scale the playing video on every frame, which is what made the shrink stutter.) */
 const stage=$('#stage'),frame=$('#frame'),hd=$('#hd');
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const L=(a,b,t)=>a+(b-a)*t;
+const LR=(a,b,t)=>({x:L(a.x,b.x,t),y:L(a.y,b.y,t),w:L(a.w,b.w,t),h:L(a.h,b.h,t)});
+const cover=(w,h,a)=>Math.max(w,h*a);
+const f2=n=>Math.round(n*100)/100;
 let ticking=false,lastP=-1,force=true;
-const E={pin:$('#pin'),hc:$('#hcopy'),nowc:$('#nowc'),shade:$('#shade'),cc:$('#capc'),r1:$('#rt1'),r2:$('#rt2'),tbl:$('#tbl'),fv:$('#feedv'),tw:$('#two')};
-let pinH=E.pin.clientHeight,DKY=[];
-/* where the black rooms sit, measured once and again only when the page changes size, so scrolling never forces a layout */
-const measure=()=>{pinH=E.pin.clientHeight;DKY=DK.map(el=>{const b=el.getBoundingClientRect();return [b.top+scrollY,b.bottom+scrollY]});force=true};
-function upd(){ticking=false;
-  const W=innerWidth,Hh=pinH,mob=W<760;
-  const r=stage.getBoundingClientRect(),tot=stage.offsetHeight-Hh;
-  const p=reduce?0:cl(-r.top/tot);
-  const past=r.bottom<70;hd.classList.toggle('ink',past||(p>.7&&!mob));hd.classList.toggle('pill',past);
-  const y=scrollY+34;hd.classList.toggle('ondark',past&&DKY.some(d=>d[0]<=y&&d[1]>=y));
-  if(p===lastP&&!force)return;lastP=p;force=false;
+const E={pin:$('#pin'),hc:$('#hcopy'),nowc:$('#nowc'),shade:$('#shade'),cc:$('#capc'),r1:$('#rt1'),r2:$('#rt2'),tbl:$('#tbl'),fv:$('#feedv'),tw:$('#two'),sh:$('#fshadow')};
+/* each film with its shape (width / height); read from the file once it loads */
+const FILMS=[[cine,1280/536],[fv,9/16]];
+let G=null,DKY=[];
+/* everything that only changes when the page changes size is worked out here, never while scrolling */
+const measure=()=>{
+  const W=frame.clientWidth||innerWidth,Hh=E.pin.clientHeight,mob=innerWidth<760;
+  const sb=stage.getBoundingClientRect();
   const A={x:0,y:0,w:W,h:Hh};
   const cw=mob?W*.94:Math.min(W*.84,1500),C={w:cw,h:cw/2.39};C.x=(W-C.w)/2;C.y=mob?Hh*.38:(Hh-C.h)/2-Hh*.03;
+  const bh=Math.min(Hh*.76,700),B={h:bh,w:bh*9/16};B.x=Math.max(W*.6,W-B.w-W*.12);B.y=(Hh-B.h)/2+10;
+  /* each film sits at its own shape, centred and filling the full frame; scrolling only scales it */
+  const V=FILMS.map(([v,a0])=>{const a=v.videoWidth&&v.videoHeight?v.videoWidth/v.videoHeight:a0;
+    const w0=cover(W+2,Hh+2,a),h0=w0/a;const s=v.style;s.left=f2((W-w0)/2)+'px';s.top=f2((Hh-h0)/2)+'px';s.width=f2(w0)+'px';s.height=f2(h0)+'px';s.right=s.bottom='auto';
+    return [v,w0,a]});
+  E.cc.style.left=f2(C.x)+'px';E.cc.style.top=f2(C.y+C.h+16)+'px';
+  E.r1.style.left=f2(C.x+12)+'px';E.r1.style.top=f2(C.y+12)+'px';
+  if(!mob){E.r2.style.left=f2(B.x+12)+'px';E.r2.style.top=f2(B.y+12)+'px';
+    const tw=E.tw.style;tw.left='max(5vw,24px)';tw.top='50%';tw.width=f2(Math.min(B.x-W*.1,560))+'px';tw.transform='translateY(-50%)';
+    if(E.sh){const s=E.sh.style;s.left=f2(B.x)+'px';s.top=f2(B.y)+'px';s.width=f2(B.w)+'px';s.height=f2(B.h)+'px'}}
+  G={W,Hh,mob,A,C,B,V,top:sb.top+scrollY,h:stage.offsetHeight};
+  DKY=DK.map(el=>{const b=el.getBoundingClientRect();return [b.top+scrollY,b.bottom+scrollY]});force=true};
+const place=(R,rad)=>{const {W,Hh}=G;
+  frame.style.clipPath=`inset(${f2(R.y)}px ${f2(W-R.x-R.w)}px ${f2(Hh-R.y-R.h)}px ${f2(R.x)}px round ${f2(rad)}px)`;
+  const cx=f2(R.x+R.w/2-W/2),cy=f2(R.y+R.h/2-Hh/2);
+  G.V.forEach(([v,w0,a])=>{v.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${(cover(R.w+2,R.h+2,a)/w0).toFixed(4)})`})};
+function upd(){ticking=false;if(!G)return;
+  const {W,Hh,mob,A,C,B}=G,y=scrollY;
+  const tot=G.h-Hh,p=reduce||tot<=0?0:cl((y-G.top)/tot);
+  const past=G.top+G.h-y<70;hd.classList.toggle('ink',past||(p>.7&&!mob));hd.classList.toggle('pill',past);
+  const yy=y+34;hd.classList.toggle('ondark',past&&DKY.some(d=>d[0]<=yy&&d[1]>=yy));
+  if(p===lastP&&!force)return;lastP=p;force=false;
+  E.hc.classList.toggle('still',p>.005);
   if(mob){
-    const t=ease(cl(p/.6));
-    frame.style.transform=`translate3d(${L(A.x,C.x,t)}px,${L(A.y,C.y,t)}px,0)`;frame.style.width=L(A.w,C.w,t)+'px';frame.style.height=L(A.h,C.h,t)+'px';
-    frame.style.borderRadius=L(0,10,ss(.35,.6,p))+'px';frame.style.boxShadow='none';
-    const k=cl(p/.22);E.hc.style.opacity=1-k;E.hc.style.transform=`translate3d(0,${-k*30}px,0)`;E.hc.style.visibility=k>=1?'hidden':'visible';
+    place(LR(A,C,ease(cl(p/.6))),L(0,10,ss(.35,.6,p)));
+    const k=cl(p/.22);E.hc.style.opacity=1-k;E.hc.style.transform=`translate3d(0,${f2(-k*30)}px,0)`;E.hc.style.visibility=k>=1?'hidden':'visible';
     E.nowc.style.opacity=.85*(1-k);E.shade.style.opacity=1-ss(.05,.3,p);
-    const co=ss(.48,.62,p);E.cc.style.opacity=co;E.cc.style.left=C.x+'px';E.cc.style.top=(C.y+C.h+16)+'px';
-    E.r1.style.opacity=co;E.r1.style.left=(C.x+12)+'px';E.r1.style.top=(C.y+12)+'px';
+    const co=ss(.48,.62,p);E.cc.style.opacity=co;E.r1.style.opacity=co;
     E.r2.style.opacity=0;E.tbl.style.opacity=0;E.fv.style.opacity=0;E.tw.style.opacity=0;E.tw.style.pointerEvents='none';
     if(feedWant){feedWant=false;syncFeed()}
     return}
-  let bh=mob?Math.min(Hh*.5,W*.62*16/9):Math.min(Hh*.76,700);const B={h:bh,w:bh*9/16};
-  B.x=mob?(W-B.w)/2:Math.max(W*.6,W-B.w-W*.12);B.y=mob?Hh-B.h-Hh*.05:(Hh-B.h)/2+10;
   let R;
-  if(p<.33)R=((t)=>({x:L(A.x,C.x,t),y:L(A.y,C.y,t),w:L(A.w,C.w,t),h:L(A.h,C.h,t)}))(ease(p/.33));
+  if(p<.33)R=LR(A,C,ease(p/.33));
   else if(p<.48)R=C;
-  else{const t=ease(cl((p-.48)/.4));R={x:L(C.x,B.x,t),y:L(C.y,B.y,t),w:L(C.w,B.w,t),h:L(C.h,B.h,t)}}
-  frame.style.transform=`translate3d(${R.x}px,${R.y}px,0)`;frame.style.width=R.w+'px';frame.style.height=R.h+'px';
-  frame.style.borderRadius=L(0,26,ss(.5,.9,p))+'px';
-  frame.style.boxShadow=p>.5?`0 40px 80px -30px rgba(0,0,0,${.55*ss(.5,.9,p)})`:'none';
-  const k=cl(p/.16);E.hc.style.opacity=1-k;E.hc.style.transform=`translate3d(0,${-k*40}px,0)`;E.hc.style.visibility=k>=1?'hidden':'visible';
+  else R=LR(C,B,ease(cl((p-.48)/.4)));
+  place(R,L(0,26,ss(.5,.9,p)));
+  /* the drop shadow waits where the phone lands, and fades up as the frame arrives */
+  if(E.sh)E.sh.style.opacity=ss(.74,.9,p);
+  const k=cl(p/.16);E.hc.style.opacity=1-k;E.hc.style.transform=`translate3d(0,${f2(-k*40)}px,0)`;E.hc.style.visibility=k>=1?'hidden':'visible';
   E.nowc.style.opacity=.85*(1-k);
   E.shade.style.opacity=1-ss(.06,.28,p);
-  const co=ss(.27,.35,p)*(1-ss(.5,.58,p));E.cc.style.opacity=co;E.cc.style.left=C.x+'px';E.cc.style.top=(C.y+C.h+16)+'px';
-  E.r1.style.opacity=co;E.r1.style.left=(C.x+12)+'px';E.r1.style.top=(C.y+12)+'px';
-  E.r2.style.opacity=ss(.82,.92,p);E.r2.style.left=(B.x+12)+'px';E.r2.style.top=(B.y+12)+'px';
+  const co=ss(.27,.35,p)*(1-ss(.5,.58,p));E.cc.style.opacity=co;E.r1.style.opacity=co;
+  E.r2.style.opacity=ss(.82,.92,p);
   E.tbl.style.opacity=ss(.55,.8,p);
   E.fv.style.opacity=ss(.62,.82,p);{const w=p>.5;if(w!==feedWant){feedWant=w;syncFeed()}}
-  const tw=E.tw;tw.style.opacity=ss(.8,.93,p);tw.style.pointerEvents=p>.85?'auto':'none';
-  if(mob){tw.style.left='5vw';tw.style.right='5vw';tw.style.top='86px';tw.style.width='auto';tw.style.transform='none'}
-  else{tw.style.left='max(5vw,24px)';tw.style.top='50%';tw.style.width=Math.min(B.x-W*.1,560)+'px';tw.style.transform='translateY(-50%)'}
+  E.tw.style.opacity=ss(.8,.93,p);E.tw.style.pointerEvents=p>.85?'auto':'none';
 }
 const nm=$('#name');const DK=[...document.querySelectorAll('.dark')];
 function fitT(){document.querySelectorAll('.card .ttl').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&n<30){f*=.94;el.style.fontSize=f+'px';n++}})}
 function fit(){fitT();const an=nm.style.animation,st=nm.style.fontStretch;nm.style.animation='none';nm.style.fontSize='100px';nm.style.fontStretch=innerWidth<760?'112%':'140%';const w=Math.max(...[...nm.children].map(c=>c.getBoundingClientRect().width));const avail=$('#hcopy').clientWidth*(innerWidth<760?.98:.9);nm.style.fontSize=Math.min(100*avail/w,190)+'px';nm.style.fontStretch=st;nm.style.animation=an}
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}};
 const remeasure=()=>{measure();req()};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fit();remeasure()});addEventListener('resize',()=>{fit();remeasure()});
+let fitRW=innerWidth;
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fit();remeasure()});
+/* a phone's address bar only changes the height: re-fit the big type only when the width changes */
+addEventListener('resize',()=>{if(innerWidth!==fitRW){fitRW=innerWidth;fit()}remeasure()});
+FILMS.forEach(([v])=>v.addEventListener('loadedmetadata',remeasure));
 if(window.ResizeObserver)new ResizeObserver(remeasure).observe(document.body);addEventListener('load',remeasure);
 addEventListener('scroll',req,{passive:true});measure();upd();
 }

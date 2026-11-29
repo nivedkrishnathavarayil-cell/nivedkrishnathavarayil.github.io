@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import S from '../../data/series.json';
 import ST from '../../data/stills.json';
 import P from '../../data/posts.json';
-import { headerHTML, seriesLD, SEL, seriesAlt, metaClip } from '../../lib/site.mjs';
+import { headerHTML, seriesLD, SEL, seriesAlt, metaClip, cardImg, cardPos } from '../../lib/site.mjs';
 
 export function getStaticPaths() {
   return S.map((s, i) => ({ params: { slug: s.slug }, props: { i } }));
@@ -78,8 +78,8 @@ const others = S.filter((x) => x.slug !== s.slug);
         <h2 class="cs-h" id="rd-h">{reads.length > 1 ? 'Read more about it' : 'Read the story'}</h2>
         <ul class="lib-grid sx-reads">
           {reads.map((p) => (
-            <li><a class={`cscard take${p.cover ? ' has-img' : ''}`} href={`/work/${p.slug}/`} style={`--c:${p.color}`}>
-              {p.cover && <span class="cscard-img" aria-hidden="true"><img src={p.cover.src} alt={p.cover.alt || ''} loading="lazy" decoding="async" /></span>}
+            <li><a class={`cscard take${cardImg(p) ? ' has-img' : ''}`} href={`/work/${p.slug}/`} style={`--c:${p.color}`}>
+              {cardImg(p) && <span class="cscard-img" aria-hidden="true"><img src={cardImg(p)} alt={p.cover.alt || ''} loading="lazy" decoding="async" style={cardPos(p) ? `object-position:${cardPos(p)}` : undefined} /></span>}
               <span class="cscard-b">{FORMAT[p.format]}, {p.topic}</span>
               <span class="cscard-mid"><span class="cscard-h d">{p.title}</span></span>
               <span class="cscard-t">{p.dek}</span>

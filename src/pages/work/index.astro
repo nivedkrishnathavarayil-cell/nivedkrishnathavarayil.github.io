@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import C from '../../data/cases.json';
 import P from '../../data/posts.json';
-import { headerHTML, SITE, PERSON } from '../../lib/site.mjs';
+import { headerHTML, SITE, PERSON, cardImg, cardPos } from '../../lib/site.mjs';
 import { existsSync } from 'node:fs';
 import { imageSize } from '../../lib/imgsize.mjs';
 
@@ -19,7 +19,7 @@ const FORMAT = { case: 'Case study', take: 'Take', bts: 'Behind the scenes' };
 const PLURAL = { case: 'Case studies', take: 'Takes', bts: 'Behind the scenes' };
 const items = [
   ...C.map((c) => ({ kind: 'case', slug: c.slug, color: c.color, label: c.brand, stat: c.stat, cap: c.statCap, title: c.title, go: 'Read the case study', name: c.short })),
-  ...[...P].sort((a, b) => b.date.localeCompare(a.date)).map((p) => ({ kind: p.format, slug: p.slug, color: p.color, label: `${FORMAT[p.format]}, ${p.topic}`, title: p.title, dek: p.dek, img: p.cover && p.cover.card !== false && p.cover.src, pos: p.cover && p.cover.pos, imgAlt: p.cover && p.cover.alt, go: `Read the ${p.format === 'take' ? 'take' : 'story'}, ${p.read.replace(' read', '')}`, name: p.short })),
+  ...[...P].sort((a, b) => b.date.localeCompare(a.date)).map((p) => ({ kind: p.format, slug: p.slug, color: p.color, label: `${FORMAT[p.format]}, ${p.topic}`, title: p.title, dek: p.dek, img: cardImg(p), pos: cardPos(p), imgAlt: p.cover && p.cover.alt, go: `Read the ${p.format === 'take' ? 'take' : 'story'}, ${p.read.replace(' read', '')}`, name: p.short })),
 ];
 const kinds = ['case', 'take', 'bts'].filter((k) => items.some((it) => it.kind === k));
 const url = `${SITE}/work/`;

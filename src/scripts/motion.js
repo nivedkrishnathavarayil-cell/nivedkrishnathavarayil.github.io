@@ -54,6 +54,11 @@ if (pl && pl.children.length > 7) {
   more.addEventListener('click', () => { pl.classList.remove('clamp'); more.remove(); });
 }
 
+/* ---------- looping decorations (the in-post cards, the story's tap words, the audio player) rest while off screen,
+   so scrolling past them never repaints or re-blurs them ---------- */
+const idleIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('idle', !e.isIntersecting)));
+$$('.ie-rail, #bio, .ap').forEach((el) => idleIO.observe(el));
+
 /* ---------- headlines: light crosses each one once as it arrives ---------- */
 const gio2 = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;

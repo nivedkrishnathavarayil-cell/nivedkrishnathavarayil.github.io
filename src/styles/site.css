@@ -99,8 +99,13 @@ h3{margin:0}
 .nav a{text-decoration:none;font-size:15px;padding:10px 11px;position:relative;font-weight:500}
 .nav a.cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 16px;margin-left:8px}
 .live{display:flex;align-items:center;gap:8px;font-size:13px;text-decoration:none;opacity:.9}
-.live i{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.6);animation:rec 1.8s infinite}
-@keyframes rec{70%{box-shadow:0 0 0 8px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.live i{position:relative;width:8px;height:8px;border-radius:50%;background:#ff3b30}
+/* the pulse ring grows with transform and opacity, which the graphics chip runs, so it never repaints the header */
+.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,59,48,.6);animation:rec 1.8s infinite}
+@keyframes rec{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3);opacity:0}}
+/* looping decorations rest while they're off screen (motion.js), and the name's sheen rests while the reel moves (site.js) */
+.idle,.idle *,.idle *::before,.idle *::after{animation-play-state:paused!important}
+.hcopy.still .name>span{animation-play-state:paused}
 .menu{display:none;margin-left:auto;background:none;border:1.5px solid currentColor;color:inherit;border-radius:999px;min-height:40px;padding:0 16px;font:600 15px "Hanken Grotesk",sans-serif}
 @media(max-width:1060px){.nav{display:none}.menu{display:block}.live span{display:none}.wm{font-size:16px}
 .nav.open{display:flex;position:fixed;inset:64px 12px auto;flex-direction:column;align-items:stretch;background:var(--table);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
@@ -108,12 +113,15 @@ h3{margin:0}
 
 /* hero stage */
 .stage{position:relative;height:310vh;background:var(--proj)}
-@media (max-width:759px){.stage{height:170vh;height:170svh}.two,.tbl,#rt2,.frame .feed{display:none}}
+@media (max-width:759px){.stage{height:170vh;height:170svh}.two,.tbl,#rt2,.frame .feed,.fshadow{display:none}}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tbl{position:absolute;inset:0;background:var(--table);opacity:0}
 .frame{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#000}
 .frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame .feed{opacity:0}
+/* scrolling moves these layers; it never resizes them (site.js, hero reframe) */
+.frame video{max-width:none;max-height:none;will-change:transform;transform-origin:50% 50%;backface-visibility:hidden}
+.fshadow{position:absolute;left:0;top:0;opacity:0;border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);pointer-events:none}
 .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0,rgba(0,0,0,.6) 34%,rgba(0,0,0,.18) 64%,rgba(0,0,0,.4) 100%)}
 @media(max-width:759px){.shade{background:linear-gradient(to top,rgba(0,0,0,.9) 0,rgba(0,0,0,.7) 45%,rgba(0,0,0,.3) 72%,rgba(0,0,0,.45) 100%)}}
 .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}

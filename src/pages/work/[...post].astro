@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import P from '../../data/posts.json';
 import C from '../../data/cases.json';
-import { headerHTML, SITE, PERSON, shareHTML, PODCAST, metaClip, nyDay } from '../../lib/site.mjs';
+import { headerHTML, SITE, PERSON, shareHTML, PODCAST, metaClip, nyDay, cardImg, cardPos } from '../../lib/site.mjs';
 
 /* takes and behind-the-scenes pieces share /work/<slug>/ with the case studies */
 export function getStaticPaths() {
@@ -178,8 +178,8 @@ const ld = {
           <h2 class="cs-h" id="more-h">Keep reading</h2>
           <ul class="lib-grid">
             {more.map((x) => (
-              <li><a class={`cscard take${x.cover ? ' has-img' : ''}`} href={`/work/${x.slug}/`} style={`--c:${x.color}`}>
-                {x.cover && <span class="cscard-img" aria-hidden="true"><img src={x.cover.src} alt={x.cover.alt || ''} loading="lazy" decoding="async" /></span>}
+              <li><a class={`cscard take${cardImg(x) ? ' has-img' : ''}`} href={`/work/${x.slug}/`} style={`--c:${x.color}`}>
+                {cardImg(x) && <span class="cscard-img" aria-hidden="true"><img src={cardImg(x)} alt={x.cover.alt || ''} loading="lazy" decoding="async" style={cardPos(x) ? `object-position:${cardPos(x)}` : undefined} /></span>}
                 <span class="cscard-b">{FORMAT[x.format]}, {x.topic}</span>
                 <span class="cscard-mid"><span class="cscard-h d">{x.title}</span></span>
                 <span class="cscard-t">{x.dek}</span>
