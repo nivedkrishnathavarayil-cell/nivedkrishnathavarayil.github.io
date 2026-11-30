@@ -316,3 +316,13 @@ export const shareHTML = (url, title, { label = 'Share this', id = 'share', comp
     + `<li><button type="button" class="share-b" data-copy="${esc(url)}" data-goatcounter-click="share-copy">Copy link</button></li>`
     + `</ul><p class="share-ok" aria-live="polite"></p></div>`;
 };
+
+// Two doors: one for people hiring Nived, one for brands that want work made (Thava Studio).
+export const CAL = 'https://calendly.com/nivedkrishnathavarayil/30min';
+export const THAVA_DM = 'https://ig.me/m/thava.studio';
+export const EMAIL = 'nivedkrishnathavarayil@gmail.com';
+export const doorsHTML = ({ hire = 'Hiring for your team?', make = 'Need it made for your brand?' } = {}) => `<div class="doors">
+<div class="door"><p class="door-h">${hire}</p><p class="door-p">Creative strategy, content and video roles in New York.</p><p class="acts2"><a class="btn solid2" href="/Nivedkrishna-Thavarayil-Resume.pdf" target="_blank" rel="noopener">Download my resume</a><a class="btn" href="https://www.linkedin.com/in/nivedkrishna">LinkedIn</a></p></div>
+<div class="door"><p class="door-h">${make}</p><p class="door-p">Strategy, short-form video and AI video through <a href="https://www.instagram.com/thava.studio/">Thava Studio</a>.</p><p class="acts2"><a class="btn solid2" href="${CAL}">Book a 30-minute call</a><a class="btn" href="${THAVA_DM}">DM @thava.studio</a></p></div>
+<p class="door-mail">Or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+</div>`;

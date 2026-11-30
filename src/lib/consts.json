@@ -43,7 +43,24 @@
      "Los Angeles",
      "San Francisco"
     ],
-    "sameAs": "https://www.instagram.com/thava.studio"
+    "sameAs": [
+     "https://www.instagram.com/thava.studio",
+     "https://www.threads.com/@thava.studio"
+    ],
+    "logo": "https://nivedkrishnathavarayil.com/press/thava-studio-logo-for-light-backgrounds.png",
+    "founder": {
+     "@id": "https://nivedkrishnathavarayil.com/#person"
+    },
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "sales",
+     "email": "nivedkrishnathavarayil@gmail.com",
+     "url": "https://calendly.com/nivedkrishnathavarayil/30min",
+     "areaServed": [
+      "US",
+      "IN"
+     ]
+    }
    },
    {
     "@type": "Organization",

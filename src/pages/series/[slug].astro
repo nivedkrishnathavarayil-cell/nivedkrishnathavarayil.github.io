@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import S from '../../data/series.json';
 import ST from '../../data/stills.json';
 import P from '../../data/posts.json';
-import { headerHTML, seriesLD, SEL, seriesAlt, metaClip, cardImg, cardPos } from '../../lib/site.mjs';
+import { headerHTML, seriesLD, SEL, seriesAlt, metaClip, cardImg, cardPos, doorsHTML } from '../../lib/site.mjs';
 
 export function getStaticPaths() {
   return S.map((s, i) => ({ params: { slug: s.slug }, props: { i } }));
@@ -93,6 +93,10 @@ const others = S.filter((x) => x.slug !== s.slug);
       <h2 class="cs-h" id="all-h">More series I directed</h2>
       <ul class="sx-all">{others.map((x) => <li><a href={`/series/${x.slug}/`}>{x.t}</a> <span>{x.fmt.split(',')[0]}, {x.city}</span></li>)}</ul>
     </section>
+    <section class="wrap sx-sec cs-cta sx-cta" aria-labelledby="next-step">
+      <h2 class="cs-h" id="next-step">Two ways to work together</h2>
+      <Fragment set:html={doorsHTML({ hire: 'Hiring a director or strategist?', make: 'Want a series for your brand?' })} />
+    </section>
     <nav class="wrap sx-more" aria-label="More series">
       <a class="sx-pn" href={`/series/${prev.slug}/`} rel="prev"><span>Previous</span><b class="d">{prev.t}</b></a>
       <a class="sx-pn nx" href={`/series/${next.slug}/`} rel="next"><span>Next</span><b class="d">{next.t}</b></a>
@@ -100,7 +104,7 @@ const others = S.filter((x) => x.slug !== s.slug);
   </main>
   <footer class="dark endmark sx-end">
     <p class="wm big" data-fit aria-hidden="true"><span>N<span class="idot">ı</span>vedkrishna</span> <span>Thavarayil</span></p>
-    <div class="wrap endrow"><span>Nivedkrishna Thavarayil (<a href="https://www.instagram.com/tvedukr_12" rel="me">@tvedukr_12</a>), Creative Strategist and Director. New York and Jersey City, 2026.</span><a class="again" href="/#contact">Work with me</a></div>
+    <div class="wrap endrow"><span>Nivedkrishna Thavarayil (<a href="https://www.instagram.com/tvedukr_12" rel="me">@tvedukr_12</a>), Creative Strategist and Director. Studio: <a href="https://www.instagram.com/thava.studio/">Thava Studio</a>. New York and Jersey City, 2026.</span><a class="again" href="/#contact">Work with me</a></div>
   </footer>
   <script>
     import '../../scripts/motion.js';
