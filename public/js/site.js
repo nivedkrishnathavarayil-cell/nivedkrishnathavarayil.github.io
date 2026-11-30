@@ -95,7 +95,9 @@ function runIntro(){
 let seen=false;try{const nav=performance.getEntriesByType('navigation')[0];const inside=document.referrer&&new URL(document.referrer).origin===location.origin;seen=(nav&&nav.type==='back_forward')||(!!inside&&!(nav&&nav.type==='reload'))}catch(e){}
 /* a fresh visit or a reload always starts at the first frame, not wherever the last visit stopped */
 const toTop=()=>{if(!location.hash){try{history.scrollRestoration='manual'}catch(e){}scrollTo({top:0,left:0,behavior:'instant'})}};
-if(seen&&!/[?&]opening\b/.test(location.search))go();else{toTop();runIntro()}
+/* people arriving from Google or LinkedIn came for the answer: skip the opening titles for them (add ?opening to see it anyway) */
+let fromGL=false;try{const r=document.referrer||'';fromGL=/^https?:\/\/([a-z0-9-]+\.)*(google\.[a-z.]+|linkedin\.com|lnkd\.in)(\/|$)/i.test(r)||/^android-app:\/\/(com\.google\.android\.googlequicksearchbox|com\.linkedin\.android)/i.test(r)||/LinkedInApp/i.test(navigator.userAgent)||/[?&]utm_source=(google|linkedin)\b/i.test(location.search)}catch(e){}
+if((seen||fromGL)&&!/[?&]opening\b/.test(location.search))go();else{toTop();runIntro()}
 window.replayOpening=()=>{scrollTo({top:0,behavior:'instant'});const n=$('#name');if(n){delete n.dataset.s;n.style.animation='';n.style.opacity='';n.style.fontStretch=''}soundOn=false;const s=$('#snd');s.setAttribute('aria-pressed','false');s.lastChild.textContent='Sound on';setTimeout(runIntro,60)};
 
 /* ---------- ledgers: rendered in the HTML so search engines read them ---------- */
@@ -245,4 +247,8 @@ addEventListener('resize',()=>{if(innerWidth!==fitRW){fitRW=innerWidth;fit()}rem
 FILMS.forEach(([v])=>v.addEventListener('loadedmetadata',remeasure));
 if(window.ResizeObserver)new ResizeObserver(remeasure).observe(document.body);addEventListener('load',remeasure);
 addEventListener('scroll',req,{passive:true});measure();upd();
-}
+}/* how far down the home page people get: one GoatCounter event per section per visit (no cookies), to decide what belongs higher up */
+(()=>{if(!('IntersectionObserver' in window))return;const S=[['work','What I do'],['cases','Case studies'],['clients','Client work'],['brands','Brand logos'],['series','Series'],['contact','Contact']];const sent=new Set();
+const send=(id,t,n=0)=>{const g=window.goatcounter;if(g&&g.count){g.count({path:'reach-'+id,title:'Reached: '+t,event:true})}else if(n<10)setTimeout(()=>send(id,t,n+1),1500)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(sent.has(id))return;sent.add(id);io.unobserve(e.target);const x=S.find(s=>s[0]===id);send(id,x?x[1]:id)}),{threshold:.25});
+S.forEach(([id])=>{const el=document.getElementById(id);if(el)io.observe(el)})})();
