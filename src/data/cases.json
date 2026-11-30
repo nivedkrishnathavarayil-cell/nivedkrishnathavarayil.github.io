@@ -1,5 +1,249 @@
 [
  {
+  "slug": "chekhovs-gun-in-3d",
+  "brand": "F24foster",
+  "short": "Chekhov's gun in 3D",
+  "title": "I took one Jaws scene from clay previs to cinematic 3D overnight.",
+  "line": "A 48-second 3D film explainer for my film page, written as code with Claude, finished in two looks and narrated by a clone of my own voice.",
+  "stat": "10 hours",
+  "statCap": "from the first clay previs render to the finished cinematic reel",
+  "statW": "100%",
+  "color": "#3a2d6e",
+  "home": false,
+  "ai": true,
+  "date": "2026-11-29",
+  "client": "F24foster, [@f24foster](https://www.instagram.com/f24foster/) on Instagram, my own film page",
+  "role": "Writer, director and editor. Claude wrote the 3D scenes as code; I shaped the story, the look and the sound.",
+  "when": "November 28 to 29, 2026",
+  "channels": "Instagram Reels on @f24foster and YouTube Shorts, plus a three-look case study cut for LinkedIn and @thava.studio",
+  "filmsH": "Watch it, three ways",
+  "films": [
+   {
+    "src": "/media/ai/chekhovs-gun-3d-case-study.mp4",
+    "poster": "/media/ai/chekhovs-gun-3d-case-study-poster.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": "PT19S",
+    "title": "Chekhov's gun in 3D: clay previs, painted 3D and cinematic 3D, side by side",
+    "cap": "The case study cut, 19 seconds. The same Jaws scene as clay previs, painted 3D and cinematic 3D, playing in sync."
+   },
+   {
+    "src": "/media/ai/chekhovs-gun-3d-cinematic.mp4",
+    "poster": "/media/ai/chekhovs-gun-3d-cinematic-poster.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": "PT48S",
+    "title": "Chekhov's gun in Drishyam and Jaws, cinematic 3D",
+    "cap": "The full reel in the cinematic look, 48 seconds. It's [on Instagram](https://www.instagram.com/reel/DgUqgOustCQ/) and [on YouTube](https://youtube.com/shorts/ffPS8wmkS5g)."
+   },
+   {
+    "src": "/media/ai/chekhovs-gun-3d-painted.mp4",
+    "poster": "/media/ai/chekhovs-gun-3d-painted-poster.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": "PT48S",
+    "title": "Chekhov's gun in Drishyam and Jaws, painted 3D",
+    "cap": "The same reel in the painted look, 48 seconds: real models, finished like a comic."
+   }
+  ],
+  "brief": [
+   "[F24foster](https://www.instagram.com/f24foster/) is my film page on Instagram. Its 99 older reels have about 20.7 million views between them, and in November 2026 I relaunched it as \"Cinema, decoded\": short breakdowns of how films are made.",
+   "The second post had to explain Chekhov's gun, the screenwriting rule of setup and payoff: if a gun shows up in act one, it has to go off by act three. Two films carry it. In [Jaws](https://www.imdb.com/title/tt0073195/) (1975, directed by Steven Spielberg), Hooper warns Brody the air tanks can blow up, and the ending pays it off. In [Drishyam](https://www.imdb.com/title/tt3417422/) (2013, directed by Jeethu Joseph), Georgekutty's love of movies looks like a habit in act one and turns out to be the plan, and the alibi.",
+   "I wanted it to look like a film, not a slideshow of posters. So every shot is built in 3D, and not one frame comes from either film."
+  ],
+  "idea": [
+   "Explain the rule with objects, not clips: a revolver for the rule, the Orca's air tanks for Jaws, a cable TV office and a stack of movie tickets for Drishyam.",
+   "Build it once as a cheap clay previs to lock the story and the timing, then re-skin the same scenes in two finished looks."
+  ],
+  "how": [
+   "Wrote the script first: 48 seconds, setup then payoff, one film after the other. The voiceover is a clone of my own voice, made with [ElevenLabs](https://elevenlabs.io/), and I kept the take that says \"Drishyam\" cleanly both times.",
+   "Claude wrote every scene as [three.js](https://threejs.org/) code: the camera moves, the lights, the props and the captions, each one keyed to a word in the voiceover. The scenes render frame by frame in a browser, so every frame lands exactly where the edit needs it.",
+   "Evening of November 28: the clay previs. Hand-built shapes, an ACT 1, 2, 3 timeline with the gun on a plinth, the Orca, the shark, SETUP and PAYOFF tags, and Georgekutty's office turning into a blueprint on \"the plan\". Cheap to change, so the story, the camera and the timing got locked here.",
+   "Overnight: real, licensed models replaced the shapes. Six came from [Sketchfab](https://sketchfab.com/), all CC BY 4.0, and every person is the X Bot figure from [Mixamo](https://www.mixamo.com/). Some needed fixing in code: the desk's older material format showed up white until it was converted, and the shark's jaw was opened bone by bone so the tank stays in its mouth through every head shake, checked from the side and from above.",
+   "Tested three looks on the same moments, clean, painted and cinematic, and kept two: painted 3D, a comic halftone finish, and cinematic 3D, with real light, ambient occlusion, depth of field and a grade.",
+   "Edited, captioned and mixed in code, mastered to -14 LUFS, and posted with Instagram's AI label on, because the voice is a clone."
+  ],
+  "result": [
+   "The first clay previs render is stamped 7:29 PM on November 28. The finished cinematic reel is stamped 5:15 AM the next morning, and it was [on Instagram](https://www.instagram.com/reel/DgUqgOustCQ/) at 5:55 AM.",
+   "1,663 views and 48 likes on [@f24foster](https://www.instagram.com/f24foster/) in its first 14 hours.",
+   "Also on YouTube Shorts: [Drishyam climax explained with Chekhov's gun (and Jaws)](https://youtube.com/shorts/ffPS8wmkS5g).",
+   "One set of scenes, three looks: the clay previs, painted 3D and cinematic 3D, cut side by side into a 19-second case study for LinkedIn and [@thava.studio](https://www.instagram.com/thava.studio/).",
+   "Zero frames borrowed from either film. Every shot is 3D, and every model is licensed and credited."
+  ],
+  "source": "Source: the public @f24foster reel on Instagram, about 14 hours after posting, November 29, 2026. Times from the project's own render files.",
+  "after": [
+   {
+    "h": "Same shot, three looks",
+    "p": [
+     "The case study cut plays all three versions in sync. Left, the clay previs, built from simple shapes. Middle, painted 3D with the Sketchfab models. Right, the same models in cinematic light. The setup on the boat, then the payoff in the water."
+    ],
+    "gal": [
+     {
+      "src": "/media/ai/chekhovs-gun-3d-three-looks-setup.jpg",
+      "w": 1080,
+      "h": 710,
+      "alt": "Chekhov's gun in 3D by Nivedkrishna Thavarayil: the Jaws setup on the Orca in three looks side by side, clay previs, painted 3D and realistic 3D, with SETUP tags on the yellow air tanks",
+      "cap": "The setup: Hooper and the air tanks on the Orca."
+     },
+     {
+      "src": "/media/ai/chekhovs-gun-3d-three-looks-payoff.jpg",
+      "w": 1080,
+      "h": 710,
+      "alt": "Chekhov's gun in 3D by Nivedkrishna Thavarayil: the Jaws payoff in three looks side by side, a ring of teeth in clay previs, then the great white shark in painted 3D and realistic 3D",
+      "cap": "The payoff: the shark, in all three looks."
+     }
+    ]
+   },
+   {
+    "h": "Picking the look",
+    "p": [
+     "Before the final pass I rendered the same three moments in three looks: clean 3D, painted 3D in a comic halftone, and cinematic real-time 3D with ambient occlusion, depth of field and a grade. Painted and cinematic both made it. The cinematic cut went out first, on Instagram and YouTube."
+    ],
+    "gal": [
+     {
+      "src": "/media/ai/chekhovs-gun-3d-look-test.jpg",
+      "w": 960,
+      "h": 1806,
+      "alt": "Look test for the Chekhov's gun reel by Nivedkrishna Thavarayil: the same three moments, Georgekutty at the TV, Hooper on the boat and Brody jamming the tank into the shark, in clean 3D, painted 3D and cinematic 3D",
+      "cap": "The look test: A clean 3D, B painted 3D, C cinematic real-time 3D."
+     }
+    ]
+   },
+   {
+    "h": "Painted or cinematic",
+    "p": [
+     "The same frames in both finished looks: Brody jamming the tank into the shark's mouth, and the police arriving at Georgekutty's cable TV office."
+    ],
+    "gal": [
+     {
+      "src": "/media/ai/chekhovs-gun-3d-shark-painted.jpg",
+      "w": 1080,
+      "h": 1350,
+      "alt": "Painted 3D frame from the Chekhov's gun reel by Nivedkrishna Thavarayil: a great white shark bites a yellow air tank, comic halftone on a purple grid, caption 'Brody jams a'",
+      "cap": "Painted 3D."
+     },
+     {
+      "src": "/media/ai/chekhovs-gun-3d-shark-cinematic.jpg",
+      "w": 1080,
+      "h": 1350,
+      "alt": "Cinematic 3D frame from the Chekhov's gun reel by Nivedkrishna Thavarayil: a great white shark bites a yellow air tank in dark water, caption 'Brody jams a'",
+      "cap": "Cinematic 3D."
+     },
+     {
+      "src": "/media/ai/chekhovs-gun-3d-drishyam-painted.jpg",
+      "w": 1080,
+      "h": 1350,
+      "alt": "Painted 3D frame from the Chekhov's gun reel by Nivedkrishna Thavarayil: an old TV on a wooden desk in Georgekutty's office as a police figure appears in the window, caption 'When the police come,'",
+      "cap": "Painted 3D."
+     },
+     {
+      "src": "/media/ai/chekhovs-gun-3d-drishyam-cinematic.jpg",
+      "w": 1080,
+      "h": 1350,
+      "alt": "Cinematic 3D frame from the Chekhov's gun reel by Nivedkrishna Thavarayil: an old TV on a wooden desk under red light as a police figure appears in the window, caption 'When the police come,'",
+      "cap": "Cinematic 3D."
+     }
+    ]
+   },
+   {
+    "h": "Who this is for",
+    "p": [
+     "The pipeline doesn't care that it started with a shark. Anything you need to explain, pitch or picture before it exists can be built the same way:"
+    ],
+    "ul": [
+     "**Founders and startups:** product explainers, pitch and investor visuals.",
+     "**Brands:** ad film ideas, launch reels and product demos made fully in 3D.",
+     "**Filmmakers:** previs a scene, or bring a mood board or a sequence to life before the shoot.",
+     "**Real estate:** listings and market explainers in a 3D space.",
+     "**Architects and interior designers:** walk a client through a concept before it's built.",
+     "**Cafes and restaurants:** reimagine the space, or announce a new location before it opens.",
+     "**Educators, creators and history pages:** voiceover explainer reels.",
+     "**Tech, healthcare and B2B:** make a complex idea easy to follow."
+    ]
+   },
+   {
+    "h": "What I used",
+    "ul": [
+     "**Me:** the story, the script, the direction and every final call on the look and the sound.",
+     "**[Claude](https://claude.ai/) and [Claude Code](https://claude.com/product/claude-code):** wrote the 3D scenes, the captions, the edit and the mix as code.",
+     "**[three.js](https://threejs.org/):** the 3D engine, rendered frame by frame in a browser.",
+     "**[ElevenLabs](https://elevenlabs.io/):** the voiceover, a clone of my own voice.",
+     "**[Sketchfab](https://sketchfab.com/):** six licensed 3D models, credited below.",
+     "**[Mixamo](https://www.mixamo.com/):** the X Bot figure for every person."
+    ]
+   },
+   {
+    "h": "Credits",
+    "p": [
+     "3D models via Sketchfab, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):"
+    ],
+    "ul": [
+     "[orca-boat](https://sketchfab.com/3d-models/orca-boat-74b7aa95f8a74be2b67c3c419d6c61c0) by Mylom",
+     "[Female Great White Shark](https://sketchfab.com/3d-models/female-great-white-shark-rigged-9-animations-9f61db4db17b4d14918d25c404af01fb) by AnimalAnimator.com",
+     "[GameReady: Colt Python Revolver](https://sketchfab.com/3d-models/gameready-colt-python-revolver-3def6e3980e64dfa832f298004ce1b94) by HYQQM",
+     "[Old analog TV with antenas](https://sketchfab.com/3d-models/old-analog-tv-with-antenas-e64166631f324ac5abcacad21c1bf033) by senorp3dro",
+     "[Vintage Wooden Workdesk](https://sketchfab.com/3d-models/vintage-wooden-workdesk-f1eddff773a740b78110610cef248093) by Poring",
+     "[Old Wooden Chair](https://sketchfab.com/3d-models/old-wooden-chair-3f95ffdc194047ada2d9391828a5d234) by MaX3Dd",
+     "Figures: X Bot from [Mixamo](https://www.mixamo.com/).",
+     "Voice: an AI clone of my own voice, made with ElevenLabs. The reel carries Instagram's AI label.",
+     "Films discussed: [Jaws](https://www.imdb.com/title/tt0073195/) (1975), directed by Steven Spielberg, and [Drishyam](https://www.imdb.com/title/tt3417422/) (2013), directed by Jeethu Joseph."
+    ]
+   },
+   {
+    "h": "Quick answers",
+    "ul": [
+     "**How long did it take?** About ten hours, from the first clay previs render at 7:29 PM on November 28 to the finished cinematic reel at 5:15 AM on November 29.",
+     "**Is it made with AI?** Yes, with a director at the wheel. Claude wrote the 3D scenes as code, and the voice is an AI clone of my own. I wrote the script and made every call on the story, the look and the sound.",
+     "**Did it use footage from Jaws or Drishyam?** No. Every shot is built in 3D from licensed models and simple shapes.",
+     "**Can you make one for my brand or my film?** Yes. Product explainers, film previs, brand films, real estate and history reels. [Book a 30-minute call](https://calendly.com/nivedkrishnathavarayil/30min), DM [@thava.studio](https://www.instagram.com/thava.studio/), or see [all my AI work](/ai/)."
+    ]
+   }
+  ],
+  "lessonH": "What I'd tell anyone with an idea",
+  "lesson": "Lock the story while it's cheap. The clay previs settled the timing and the camera before a single real model loaded, so the night went into the look, not into fixing the cut.",
+  "proofH": "See it where it's posted",
+  "proof": [
+   [
+    "The reel on Instagram, @f24foster",
+    "https://www.instagram.com/reel/DgUqgOustCQ/"
+   ],
+   [
+    "The cinematic cut on YouTube Shorts",
+    "https://youtube.com/shorts/ffPS8wmkS5g"
+   ],
+   [
+    "F24foster, my film page",
+    "https://www.instagram.com/f24foster/"
+   ],
+   [
+    "Thava Studio on Instagram",
+    "https://www.instagram.com/thava.studio/"
+   ]
+  ],
+  "cta": {
+   "h": "Got an idea? Let's make it 3D.",
+   "p": "Explainers, film previs, brand films, real estate and history reels: if it needs to be seen before it exists, I can build it.",
+   "links": [
+    [
+     "Book a 30-minute call",
+     "https://calendly.com/nivedkrishnathavarayil/30min"
+    ],
+    [
+     "DM @thava.studio",
+     "https://ig.me/m/thava.studio"
+    ],
+    [
+     "Email me",
+     "mailto:nivedkrishnathavarayil@gmail.com"
+    ],
+    [
+     "See all my AI work",
+     "/ai/"
+    ]
+   ]
+  }
+ },
+ {
   "slug": "stories-in-earth",
   "brand": "Stories in Earth",
   "short": "Stories in Earth",
@@ -231,7 +475,8 @@
      "**Can a brand get the same system?** Yes. Stories in Earth runs on Instagram only, but the reels are vertical, so a brand's version could also post to TikTok and YouTube Shorts, in English or a regional language, for FMCG, food brands and chains, tech products and real estate. [Book a 30-minute call](https://calendly.com/nivedkrishnathavarayil/30min)."
     ]
    }
-  ]
+  ],
+  "ai": true
  },
  {
   "slug": "the-popes-exorcist",

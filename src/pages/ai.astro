@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import C from '../data/cases.json';
+import P from '../data/posts.json';
+import { headerHTML, SITE, PERSON, cardImg, cardPos } from '../lib/site.mjs';
+
+/* /ai/: every piece of AI and hybrid work in one place. A case study or post joins it by setting
+   "ai": true in its data file, so this page grows on its own as new work lands in /work/. */
+const CAL = 'https://calendly.com/nivedkrishnathavarayil/30min';
+const DM = 'https://ig.me/m/thava.studio';
+const url = `${SITE}/ai/`;
+const FORMAT = { take: 'Take', bts: 'Behind the scenes' };
+const items = [
+  ...C.filter((c) => c.ai).map((c) => ({ kind: 'case', slug: c.slug, color: c.color, label: `Case study, ${c.brand}`, stat: c.stat, cap: c.statCap, title: c.title, date: c.date || '2026-11-15' })),
+  ...P.filter((p) => p.ai).map((p) => ({ kind: p.format, slug: p.slug, color: p.color, label: `${FORMAT[p.format]}, ${p.topic}`, title: p.title, dek: p.dek, img: cardImg(p), pos: cardPos(p), imgAlt: p.cover && p.cover.alt, read: p.read, date: p.date })),
+].sort((a, b) => b.date.localeCompare(a.date));
+const feat = C.find((c) => c.slug === 'chekhovs-gun-in-3d');
+const film = feat.films[0];
+
+/* what I make with it: the name people search for, one line, and where the proof lives */
+const services = [
+  {
+    name: '3D explainer and previs reels',
+    line: 'Scenes written as code in three.js with licensed 3D models, built first as a clay previs to lock the story, then finished in the look you want: painted, cinematic or clean.',
+    proof: [["Chekhov's gun in 3D, clay previs to cinematic overnight", '/work/chekhovs-gun-in-3d/']],
+  },
+  {
+    name: 'Voice cloning and narration',
+    line: 'Your own voice, cloned with ElevenLabs, so every reel can be narrated without a recording session. Every cloned voice goes out with the platform’s AI label on.',
+    proof: [["A clone of my own voice narrates F24foster's 3D reels", '/work/chekhovs-gun-in-3d/'], ["Agrajh AK's cloned voice runs Stories in Earth", '/work/stories-in-earth/'], ["Realtor Levin Reji's own cloned voice, in a GTA 6 real estate reel", '/work/stories-in-earth/#more4']],
+  },
+  {
+    name: 'AI-run content pages',
+    line: 'A page that finds topics, writes, animates, captions and posts on a system built in Claude, with people choosing the niche, the format and what goes out.',
+    proof: [['Stories in Earth, 5,842 followers in 20 days', '/work/stories-in-earth/'], ['How we grew a Malayalam page from zero', '/work/how-we-grew-a-malayalam-page-from-zero/']],
+  },
+  {
+    name: 'AI-planned shoots and edits',
+    line: 'Directure AI plans the shoots. Claude Code agents wired into Premiere Pro, Higgsfield and ElevenLabs handle edits, animation, infographics and AI video, and Gemini reads which hooks are working.',
+    proof: [['How we plan a micro drama in a day', '/work/how-we-plan-a-micro-drama-in-a-day/'], ['12+ series directed for Canvas', '/#series']],
+  },
+];
+const forWho = [
+  ['Founders and startups', 'product explainers, pitch and investor visuals'],
+  ['Brands', 'ad film ideas, launch reels and product demos made fully in 3D'],
+  ['Filmmakers', 'previs a scene, or bring a mood board or a sequence to life before the shoot'],
+  ['Real estate', 'listings and market explainers in a 3D space'],
+  ['Architects and interior designers', 'walk a client through a concept before it’s built'],
+  ['Cafes and restaurants', 'reimagine the space, or announce a new location before it opens'],
+  ['Educators, creators and history pages', 'voiceover explainer reels'],
+  ['Tech, healthcare and B2B', 'make a complex idea easy to follow'],
+];
+const kit = [
+  ['Claude', 'https://claude.ai/', 'scripts, scenes, captions and the systems that run pages'],
+  ['Claude Code', 'https://claude.com/product/claude-code', 'agents that write 3D scenes, edit, mix and post, and this website'],
+  ['three.js', 'https://threejs.org/', 'the 3D engine, rendered frame by frame in a browser'],
+  ['Sketchfab', 'https://sketchfab.com/', 'licensed 3D models, credited in every post'],
+  ['Mixamo', 'https://www.mixamo.com/', 'rigged figures for people'],
+  ['ElevenLabs', 'https://elevenlabs.io/', 'voice cloning and narration'],
+  ['Higgsfield', 'https://higgsfield.ai/', 'AI video and animation'],
+  ['Premiere Pro', 'https://www.adobe.com/products/premiere.html', 'the edit, with agents wired in'],
+  ['Gemini', 'https://gemini.google.com/', 'reading which hooks are working'],
+  ['Directure AI', 'https://directureai.com/', 'shoot planning for Canvas series'],
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': url,
+      url,
+      name: 'AI video production by Nivedkrishna Thavarayil',
+      description: '3D explainer reels, voice cloning, AI-run content pages and AI-planned shoots by Nivedkrishna Thavarayil, a director and creative strategist in New York.',
+      about: { '@id': PERSON['@id'] },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: items.map((it, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}/work/${it.slug}/`, name: it.title })),
+      },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: 'AI video production',
+      serviceType: ['3D explainer videos', 'Film previs', 'AI voiceover and voice cloning', 'AI content systems for social media', 'Short-form video production'],
+      provider: { '@id': PERSON['@id'] },
+      areaServed: ['New York City', 'New Jersey', 'Los Angeles', 'San Francisco', 'Worldwide'],
+      url,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Nivedkrishna Thavarayil', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'AI work', item: url },
+      ],
+    },
+    PERSON,
+  ],
+};
+---
+<Base
+  title="AI video production: 3D explainers, voice cloning, AI-run pages | Nivedkrishna Thavarayil"
+  description="AI work by Nivedkrishna Thavarayil, director and creative strategist in New York: 3D explainer reels written as code with Claude, cloned-voice narration, AI-run Instagram pages and AI-planned shoots."
+  ogTitle="AI video, made by a director"
+  image="/og/ai.jpg"
+  imageAlt="AI work by Nivedkrishna Thavarayil: the same Jaws scene as clay previs, painted 3D and cinematic 3D, a great white shark biting an air tank, and a look test of three 3D styles"
+  path="/ai/"
+  jsonld={ld}
+  page="case"
+>
+  <Fragment set:html={headerHTML} />
+  <main id="top" class="cs lib ai">
+    <header class="wrap cs-head">
+      <a class="sx-back" href="/work/">All work</a>
+      <p class="cs-kick">AI work</p>
+      <h1 class="d sx-t cs-t">AI video, made by a director.</h1>
+      <p class="cs-line">3D explainer reels written as code, voiceovers in a cloned voice, Instagram pages that run on a system and shoots planned in a day. I write, direct and make the calls. The tools do the heavy lifting, and every piece here shows how it was made.</p>
+      <p class="acts2"><a class="btn solid2" href={CAL}>Book a 30-minute call</a><a class="btn" href={DM}>DM @thava.studio</a></p>
+    </header>
+
+    <div class="wrap cs-body">
+      <section class="cs-sec ai-feat" aria-labelledby="latest">
+        <div class="ai-feat-v">
+          <video controls playsinline preload="none" poster={film.poster} width={film.w} height={film.h} aria-label={film.title}><source src={film.src} type="video/mp4" /></video>
+        </div>
+        <div class="ai-feat-t">
+          <h2 class="cs-h" id="latest">Latest: {feat.short}</h2>
+          <p class="d ai-feat-n">{feat.stat}</p>
+          <p class="ai-feat-c">{feat.statCap}</p>
+          <p>{feat.title} {feat.line}</p>
+          <p class="acts2"><a class="btn solid2" href={`/work/${feat.slug}/`}>Read the case study</a></p>
+        </div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="ai-work">
+        <h2 class="cs-h" id="ai-work">The work</h2>
+        <div>
+        <ul class="lib-grid">
+          {items.map((it) => (
+            <li>
+              <a class={`cscard${it.kind === 'case' ? '' : ' take'}${it.img ? ' has-img' : ''}`} href={`/work/${it.slug}/`} style={`--c:${it.color}`}>
+                {it.img && <span class="cscard-img" aria-hidden="true"><img src={it.img} alt={it.imgAlt || ''} loading="lazy" decoding="async" style={it.pos ? `object-position:${it.pos}` : undefined} /></span>}
+                <span class="cscard-b">{it.label}</span>
+                {it.kind === 'case'
+                  ? <span class="cscard-mid"><span class="cscard-n d">{it.stat}</span><span class="cscard-c">{it.cap}</span></span>
+                  : <span class="cscard-mid"><span class="cscard-h d">{it.title}</span></span>}
+                <span class="cscard-t">{it.kind === 'case' ? it.title : it.dek}</span>
+                <span class="cscard-go">{it.kind === 'case' ? 'Read the case study' : `Read it, ${it.read.replace(' read', '')}`}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="ai-next">Coming to this page next: hybrid films that mix live action and AI, and AI-built performance ads.</p>
+        </div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="ai-make">
+        <h2 class="cs-h" id="ai-make">What I can make for you</h2>
+        <div class="ai-svc">
+          {services.map((s) => (
+            <article>
+              <h3 class="d">{s.name}</h3>
+              <p>{s.line}</p>
+              <ul class="ai-proof">{s.proof.map((x) => <li><a href={x[1]}>{x[0]}</a></li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="ai-who">
+        <h2 class="cs-h" id="ai-who">Who it's for</h2>
+        <div class="cs-txt">
+          <p>If it needs to be explained, pitched or pictured before it exists, it can be built this way.</p>
+          <ul class="cs-list">{forWho.map((x) => <li><strong>{x[0]}:</strong> {x[1]}.</li>)}</ul>
+        </div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="ai-how">
+        <h2 class="cs-h" id="ai-how">How I work with AI</h2>
+        <div class="cs-txt">
+          <ul class="cs-list">
+            <li><strong>Director first.</strong> I write the story and make every call on the look and the sound. The tools build what I describe, and I cut what doesn't work.</li>
+            <li><strong>Cheap first, then finished.</strong> A clay previs locks the story, the camera and the timing before any time goes into the final look.</li>
+            <li><strong>Licensed and labeled.</strong> Every 3D model is licensed and credited, and every cloned voice goes out with the platform's AI label.</li>
+            <li><strong>Human touch where it counts.</strong> The ideas, the jokes and the taste are mine. AI is how one person makes what used to need a team.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="ai-kit">
+        <h2 class="cs-h" id="ai-kit">The kit</h2>
+        <ul class="ai-kit">{kit.map((k) => <li><a href={k[1]}>{k[0]}</a><span>{k[2]}</span></li>)}</ul>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="ai-faq">
+        <h2 class="cs-h" id="ai-faq">Quick answers</h2>
+        <div class="cs-txt">
+          <ul class="cs-list">
+            <li><strong>Who makes this?</strong> Nivedkrishna Thavarayil, a director and creative strategist in New York, through <a href="https://www.instagram.com/thava.studio/">Thava Studio</a>. I direct short-form series for Canvas and run campaigns for brands; AI is part of how I work, not all of it.</li>
+            <li><strong>How fast is it?</strong> The <a href="/work/chekhovs-gun-in-3d/">Chekhov's gun reel</a> went from the first clay previs render to a finished cinematic reel in about ten hours.</li>
+            <li><strong>Is the voice real?</strong> It's a clone. My pages use a clone of my own voice; on client work it's the client's own voice, cloned with their OK. It always goes out labeled as AI.</li>
+            <li><strong>Can you make one for my brand or my film?</strong> Yes. <a href={CAL}>Book a 30-minute call</a>, DM <a href={DM}>@thava.studio</a> on Instagram, or email <a href="mailto:nivedkrishnathavarayil@gmail.com">nivedkrishnathavarayil@gmail.com</a>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-sec cs-cta" aria-labelledby="ai-cta">
+        <h2 class="cs-h" id="ai-cta">Got an idea? Let's make it.</h2>
+        <div>
+        <p class="cs-cta-p">Explainers, film previs, brand films, real estate and history reels, made by a director who also runs the campaign around them.</p>
+        <p class="acts2"><a class="btn solid2" href={CAL}>Book a 30-minute call</a><a class="btn" href={DM}>DM @thava.studio</a><a class="btn" href="mailto:nivedkrishnathavarayil@gmail.com">Email me</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="dark endmark sx-end">
+    <p class="wm big" data-fit aria-hidden="true"><span>N<span class="idot">ı</span>vedkrishna</span> <span>Thavarayil</span></p>
+    <div class="wrap endrow"><span>Nivedkrishna Thavarayil (<a href="https://www.instagram.com/tvedukr_12" rel="me">@tvedukr_12</a>), Creative Strategist and Director. New York and Jersey City, 2026.</span><a class="again" href="/#contact">Work with me</a></div>
+  </footer>
+  <script>
+    import '../scripts/motion.js';
+  </script>
+</Base>

@@ -13,6 +13,8 @@ M = REPO + 'public/media/'
 CARDS = {
     'work': ('Work', "Everything I've made, and what it taught me.",
              [M + 'posts/indie-budget.jpg', M + 'agent_x_239.jpg', M + 'posts/demo-day-harvard.jpg']),
+    'ai': ('AI work', 'AI video, made by a director.',
+           [M + 'ai/chekhovs-gun-3d-three-looks-setup.jpg', M + 'ai/chekhovs-gun-3d-shark-cinematic.jpg', M + 'ai/chekhovs-gun-3d-drishyam-painted.jpg']),
     'work-with-me': ('Work with me', 'Strategy, short-form video and AI, from one desk.',
                      [M + 'stills/01-fv-eye.jpg', M + 'stills/02-tfc-mask.jpg', M + 'stills/03-rf-glow.jpg']),
 }

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import C from '../../data/cases.json';
 import P from '../../data/posts.json';
-import { headerHTML, SEL, SITE, PERSON, shareHTML, metaClip } from '../../lib/site.mjs';
+import { headerHTML, SEL, SITE, PERSON, shareHTML, metaClip, nyDay } from '../../lib/site.mjs';
 
 export function getStaticPaths() {
   return C.map((c, i) => ({ params: { slug: c.slug }, props: { i } }));
@@ -21,6 +21,11 @@ const reelLI = (r) =>
   `<picture><source type="image/webp" srcset="/media/reels/${r.ig}.webp" /><img src="/media/reels/${r.ig}.jpg" alt="${esc(r.alt)}" width="360" height="640" loading="lazy" decoding="async" /></picture>` +
   `<span class="reel-v"><b class="d">${esc(r.v)}</b> views</span><span class="vh">Play the reel</span></a>` +
   `<p class="reel-t">${esc(r.t)}<span>${ig(r.by)}</span></p></li>`;
+/* stills inside a long-form section: [{ src, w, h, alt, cap }], a .webp twin sits beside each .jpg */
+const galHTML = (g) =>
+  `<div class="post-gal cs-gal${g.length === 1 ? ' one' : g.length > 2 ? ' four' : ''}">` +
+  g.map((x) => `<figure><picture><source type="image/webp" srcset="${x.src.replace(/\.jpg$/, '.webp')}" /><img src="${x.src}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async" /></picture>${x.cap ? `<figcaption>${md(x.cap)}</figcaption>` : ''}</figure>`).join('') +
+  `</div>`;
 /* long-form sections: c.story (one or several, before the idea) and c.after (after the results),
    each { h, p: [paragraphs], ul: [list items], q: [quote, name, role] } */
 const stories = Array.isArray(c.story) ? c.story : c.story ? [c.story] : [];
@@ -31,6 +36,7 @@ const secHTML = (st, id) =>
   `</div>` +
   (st.q ? `<figure class="cs-pull"><blockquote class="d">${esc(st.q[0])}</blockquote><figcaption><b>${esc(st.q[1])}</b>, ${esc(st.q[2])}</figcaption></figure>` : '') +
   (st.reels ? `<ul class="cs-reels" style="--n:${Math.min(st.reels.length, 4)}">${st.reels.map(reelLI).join('')}</ul>` : '') +
+  (st.gal ? galHTML(st.gal) : '') +
   `</section>`;
 const mentions = (p) => JSON.stringify(p.body).includes(`/work/${c.slug}/`);
 const reads = P.filter((p) => (p.related === c.slug || mentions(p)) && !c.proof.some((x) => x[1].includes(p.slug)));
@@ -54,9 +60,23 @@ const ld = {
       publisher: { '@id': PERSON['@id'] },
       about: { '@type': 'Organization', name: c.brand },
       inLanguage: 'en',
-      datePublished: '2026-11-15',
+      datePublished: c.date || '2026-11-15',
       mainEntityOfPage: url,
+      ...(c.films ? { video: c.films.map((f, k) => ({ '@id': `${url}#video${k + 1}` })) } : {}),
     },
+    /* self-hosted films get VideoObject data so they can show up in Google video results */
+    ...(c.films || []).map((f, k) => ({
+      '@type': 'VideoObject',
+      '@id': `${url}#video${k + 1}`,
+      name: f.title,
+      description: f.cap.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
+      thumbnailUrl: `${SITE}${f.poster}`,
+      contentUrl: `${SITE}${f.src}`,
+      uploadDate: nyDay(c.date || '2026-11-15'),
+      duration: f.dur,
+      embedUrl: url,
+      creator: { '@id': PERSON['@id'] },
+    })),
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -103,6 +123,19 @@ const ld = {
       </header>
 
       <div class="wrap cs-body">
+        {c.films && (
+          <section class="cs-sec cs-watch" aria-labelledby="films">
+            <h2 class="cs-h" id="films">{c.filmsH || 'Watch it'}</h2>
+            <div class="cs-films" style={`--n:${Math.min(c.films.length, 3)}`}>
+              {c.films.map((f) => (
+                <figure>
+                  <video controls playsinline preload="none" poster={f.poster} width={f.w} height={f.h} aria-label={f.title}><source src={f.src} type="video/mp4" /></video>
+                  <figcaption set:html={md(f.cap)} />
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
         {c.reels && (
           <section class="cs-sec cs-watch" aria-labelledby="watch">
             <h2 class="cs-h" id="watch">{c.reelsH || 'Watch the reels'}</h2>
@@ -190,7 +223,7 @@ const ld = {
           </figure>
         )}
         <section class="cs-sec cs-take" aria-labelledby="take">
-          <h2 class="cs-h" id="take">What I'd tell a brand</h2>
+          <h2 class="cs-h" id="take">{c.lessonH || "What I'd tell a brand"}</h2>
           <p class="d cs-lesson">{c.lesson}</p>
         </section>
         {c.proof.length > 0 && (
@@ -209,8 +242,10 @@ const ld = {
           <Fragment set:html={share('share-end', 'Liked it? Pass it on.')} />
         </div>
         <section class="cs-sec cs-cta" aria-labelledby="next-step">
-          <h2 class="cs-h" id="next-step">Want this for your brand?</h2>
-          <p class="acts2"><a class="btn solid2" href="https://calendly.com/nivedkrishnathavarayil/30min">Book a 30-minute call</a><a class="btn" href="/Nivedkrishna-Thavarayil-Resume.pdf" target="_blank" rel="noopener">Download my resume</a></p>
+          <h2 class="cs-h" id="next-step">{c.cta ? c.cta.h : 'Want this for your brand?'}</h2>
+          {c.cta
+            ? <div>{c.cta.p && <p class="cs-cta-p" set:html={md(c.cta.p)} />}<p class="acts2">{c.cta.links.map((l, k) => <a class={k ? 'btn' : 'btn solid2'} href={l[1]}>{l[0]}</a>)}</p></div>
+            : <p class="acts2"><a class="btn solid2" href="https://calendly.com/nivedkrishnathavarayil/30min">Book a 30-minute call</a><a class="btn" href="/Nivedkrishna-Thavarayil-Resume.pdf" target="_blank" rel="noopener">Download my resume</a></p>}
         </section>
       </div>
     </article>

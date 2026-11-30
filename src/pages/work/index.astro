@@ -18,8 +18,8 @@ const cardSet = (src) => {
 const FORMAT = { case: 'Case study', take: 'Take', bts: 'Behind the scenes' };
 const PLURAL = { case: 'Case studies', take: 'Takes', bts: 'Behind the scenes' };
 const items = [
-  ...C.map((c) => ({ kind: 'case', slug: c.slug, color: c.color, label: c.brand, stat: c.stat, cap: c.statCap, title: c.title, go: 'Read the case study', name: c.short })),
-  ...[...P].sort((a, b) => b.date.localeCompare(a.date)).map((p) => ({ kind: p.format, slug: p.slug, color: p.color, label: `${FORMAT[p.format]}, ${p.topic}`, title: p.title, dek: p.dek, img: cardImg(p), pos: cardPos(p), imgAlt: p.cover && p.cover.alt, go: `Read the ${p.format === 'take' ? 'take' : 'story'}, ${p.read.replace(' read', '')}`, name: p.short })),
+  ...C.map((c) => ({ kind: 'case', ai: !!c.ai, slug: c.slug, color: c.color, label: c.brand, stat: c.stat, cap: c.statCap, title: c.title, go: 'Read the case study', name: c.short })),
+  ...[...P].sort((a, b) => b.date.localeCompare(a.date)).map((p) => ({ kind: p.format, slug: p.slug, color: p.color, label: `${FORMAT[p.format]}, ${p.topic}`, title: p.title, dek: p.dek, img: cardImg(p), pos: cardPos(p), ai: !!p.ai, imgAlt: p.cover && p.cover.alt, go: `Read the ${p.format === 'take' ? 'take' : 'story'}, ${p.read.replace(' read', '')}`, name: p.short })),
 ];
 const kinds = ['case', 'take', 'bts'].filter((k) => items.some((it) => it.kind === k));
 const url = `${SITE}/work/`;
@@ -64,11 +64,12 @@ const ld = {
         <div class="lib-f" role="group" aria-label="Show">
           <button type="button" data-f="all" aria-pressed="true">All <span>{items.length}</span></button>
           {kinds.map((k) => <button type="button" data-f={k} aria-pressed="false">{PLURAL[k]} <span>{items.filter((it) => it.kind === k).length}</span></button>)}
+          {items.some((it) => it.ai) && <button type="button" data-f="ai" aria-pressed="false">AI work <span>{items.filter((it) => it.ai).length}</span></button>}
         </div>
       )}
       <ul class="lib-grid">
         {items.map((it) => (
-          <li data-kind={it.kind}>
+          <li data-kind={it.kind} data-ai={it.ai ? '1' : undefined}>
             <a class={`cscard${it.kind === 'case' ? '' : ' take'}${it.img ? ' has-img' : ''}`} href={`/work/${it.slug}/`} style={`--c:${it.color}`}>
               {it.img && <span class="cscard-img" aria-hidden="true"><img {...{ src: it.img, ...cardSet(it.img) }} alt={it.imgAlt || ''} loading="lazy" decoding="async" style={it.pos ? `object-position:${it.pos}` : undefined} /></span>}
               <span class="cscard-b">{it.label}</span>
@@ -97,7 +98,8 @@ const ld = {
         const b = e.target.closest('button[data-f]');
         if (!b) return;
         bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        lis.forEach((li) => { li.hidden = b.dataset.f !== 'all' && li.dataset.kind !== b.dataset.f; });
+        const f = b.dataset.f;
+        lis.forEach((li) => { li.hidden = f !== 'all' && (f === 'ai' ? !li.dataset.ai : li.dataset.kind !== f); });
       });
     }
   </script>

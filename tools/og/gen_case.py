@@ -17,8 +17,9 @@ body{{position:relative;color:#fff;font-family:"Hanken Grotesk";background:radia
 .k{{position:absolute;left:64px;top:146px;font-size:22px;font-weight:600;opacity:.92}}
 .n{{position:absolute;left:58px;top:212px;font-family:Anybody;font-weight:850;font-stretch:118%;font-size:150px;line-height:1}}
 .c{{position:absolute;left:64px;top:392px;font-size:26px;font-weight:600}}
-.t{{position:absolute;left:64px;top:484px;font-family:Anybody;font-weight:850;font-stretch:104%;font-size:42px;line-height:1.05;max-width:1080px}}
-.b{{position:absolute;left:64px;top:548px;font-size:20px;opacity:.8}}
+.t{{position:absolute;left:64px;bottom:96px;font-family:Anybody;font-weight:850;font-stretch:104%;font-size:42px;line-height:1.05;max-width:1080px}}
+.b{{position:absolute;left:64px;bottom:52px;font-size:20px;opacity:.8}}
+/* a two-line title grows upward from the byline instead of running into it */
 </style></head><body><div class=lg>{logo}</div><p class=k>Case study, {html.escape(c['short'])}</p>
 <p class=n>{html.escape(c['stat'])}</p><p class=c>{html.escape(c['statCap'])}</p><p class=t>{html.escape(c['title'])}</p>
 <p class=b>Nivedkrishna Thavarayil, Creative Strategist and Director, New York</p></body></html>'''

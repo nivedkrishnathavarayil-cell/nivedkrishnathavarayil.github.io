@@ -252,7 +252,8 @@
     "p",
     "Numbers: Instagram Insights for @stories.in.earth, last 30 days as of November 24, 2026. Followers and likes from the public page the same day; post dates from each reel's link."
    ]
-  ]
+  ],
+  "ai": true
  },
  {
   "slug": "we-shot-a-thriller-inside-a-real-fight-night",
@@ -2850,7 +2851,8 @@
     0.22
    ],
    "ep": 3
-  }
+  },
+  "ai": true
  },
  {
   "slug": "ten-episodes-at-harvard-in-under-four-days",
