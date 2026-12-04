@@ -158,8 +158,8 @@ $('#again').addEventListener('click',()=>window.replayOpening());
 
 /* ---------- reel credits: the reel names what's playing ---------- */
 const CUES=[[0,"Face Value","Streaming on Canvas. A makeup artist's road to New York Fashion Week. Directed by Nivedkrishna Thavarayil."],
-[7.833,"Taser Fight Championship","A thriller shot inside a real fight night in Baltimore. Directed by Nivedkrishna Thavarayil."],
-[13.125,"Dear NYC","A five-episode New York romance with Ruhani Sharma. Written and directed by Nivedkrishna Thavarayil."],
+[7.833,"Taser Fight Championship","Streaming on Canvas. A thriller shot inside a real fight night in Baltimore. Directed by Nivedkrishna Thavarayil."],
+[13.125,"Dear NYC","Streaming on Canvas. A five-episode New York romance with Ruhani Sharma. Written and directed by Nivedkrishna Thavarayil."],
 [19,"Red Flags","A short-form series on love and lies in New York, starring creator Robert Maxwell. Directed by Nivedkrishna Thavarayil."],
 [22.5,"Demo Day","Ten episodes shot at Harvard in four days. Directed by Nivedkrishna Thavarayil."],
 [28.667,"Chicks in Finance","Money, explained by the women who know it. Directed by Nivedkrishna Thavarayil."]];
