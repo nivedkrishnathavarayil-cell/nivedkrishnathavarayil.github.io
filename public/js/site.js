@@ -39,37 +39,44 @@ function pop(){if(!soundOn)return;const t=AC.currentTime;
   og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(og).connect(bus());o.start(t);o.stop(t+.26);
   const c=AC.createOscillator(),cg=AC.createGain();c.type='square';c.frequency.value=2600;cg.gain.setValueAtTime(.08,t);cg.gain.exponentialRampToValueAtTime(.001,t+.012);c.connect(cg).connect(bus());c.start(t);c.stop(t+.02)}
 
-let introRun=null;
+let introRun=null,introHold=false;
+/* hold the reel on its first frame while the titles play (it has already started loading), so the cut needs no seek */
+const holdReel=()=>{const cv=$('#cine');if(!cv)return;introHold=true;
+  const h=()=>{if(introHold&&!cv.paused){cv.pause();try{if(cv.currentTime>0)cv.currentTime=0}catch(e){}}};
+  cv.addEventListener('playing',h);h()};
 function runIntro(){
   if(introRun)return;
+  holdReel();
   try{sessionStorage.setItem('nkt-open','1')}catch(e){}
   document.body.classList.add('lock');document.body.classList.remove('go');
   intro.className='intro';intro.hidden=false;
   const by=credit.querySelector('.by'),nmL=credit.querySelector('.nm'),snd=$('#snd');
   by.style.cssText=nmL.style.cssText=credit.style.cssText='';
   const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
-  let P=0,target=0,rolling=false,fired=false,rollT=0,rollFrom=0,rollDur=0,t0=0,lastW=0,raf=0,autoAt=0,ty=0,tb=0;
+  let P=0,target=0,rolling=false,fired=false,rollT=0,rollFrom=0,rollDur=0,t0=0,lastW=0,raf=0,autoAt=0,ty=0,tb=0,lastF=0;
   const z=()=>{const creep=Math.min(1,(performance.now()-t0)/3400)*.06;return (creep+P)*(calm?70:290)};
+  /* the push into camera is a plain scale (what an 820px perspective would show), so the phone's
+     graphics chip moves a picture it already has: no 3D scene, no blur re-drawn on every frame */
+  const PER=820;
   const paint=now=>{const Z=z();
-    nmL.style.transform=`translateZ(${Z}px)`;
-    by.style.transform=`translateZ(${Z*.62}px) translateY(${-P*26}px)`;
-    const dof=Math.max(0,P-.4)*9;nmL.style.filter=dof>.05?`blur(${dof.toFixed(2)}px)`:'';
-    by.style.opacity=Math.max(0,1-P*1.6);
+    nmL.style.transform=`scale(${(PER/(PER-Z)).toFixed(4)})`;
+    by.style.transform=`scale(${(PER/(PER-Z*.62)).toFixed(4)}) translateY(${(-P*26).toFixed(2)}px)`;
+    by.style.opacity=Math.max(0,1-P*1.6).toFixed(3);
     if(!calm&&now-lastW>41){lastW=now;credit.style.transform=`translate(${((Math.random()-.5)*.9).toFixed(2)}px,${((Math.random()-.5)*.7).toFixed(2)}px)`}};
   const loop=now=>{
     if(rolling){const k=Math.min(1,(now-rollT)/rollDur);P=rollFrom+(1-rollFrom)*k*k*k;paint(now);if(k>=1){fire();return}}
-    else{P+=(target-P)*.16;paint(now);if(P>.5)roll();else if(now>=autoAt&&(reelReady()||now>=autoAt+2200))roll()}
-    raf=requestAnimationFrame(loop)};
+    else{const dt=lastF?Math.min(64,now-lastF):16.7;P+=(target-P)*(1-Math.pow(.84,dt/16.7));paint(now);if(P>.5)roll();else if(now>=autoAt&&(reelReady()||now>=autoAt+2200))roll()}
+    lastF=now;raf=requestAnimationFrame(loop)};
   const roll=()=>{if(reduce){end();return}if(rolling||fired)return;rolling=true;intro.classList.add('rolling');rollFrom=P;rollT=performance.now();rollDur=180+520*(1-P);whine(rollDur/1000)};
   const cleanup=()=>{T.forEach(clearTimeout);cancelAnimationFrame(raf);removeEventListener('keydown',onKey);introRun=null};
   const fire=()=>{if(fired)return;fired=true;cleanup();stopProj();pop();
     ghost.innerHTML=`<div class="cam"><div class="credit">${credit.innerHTML}</div></div>`;
     ghost.querySelector('.nm').style.transform=nmL.style.transform;
     flash.className='flash on';intro.hidden=true;if(!location.hash)scrollTo({top:0,left:0,behavior:'instant'});go();
-    const cv=$('#cine');if(cv){try{cv.currentTime=0;cv.play().catch(()=>{})}catch(e){}}
+    introHold=false;const cv=$('#cine');if(cv){try{if(cv.currentTime>.3)cv.currentTime=0;cv.play().catch(()=>{})}catch(e){}}
     requestAnimationFrame(()=>requestAnimationFrame(()=>{flash.classList.add('pop');ghost.classList.add('on')}));
     setTimeout(()=>{flash.className='flash';ghost.className='ghost';ghost.innerHTML=''},2200)};
-  const end=()=>{if(fired)return;fired=true;cleanup();stopProj();intro.classList.add('out');if(!location.hash)scrollTo({top:0,left:0,behavior:'instant'});go();setTimeout(()=>{intro.hidden=true;intro.classList.remove('out')},650)};
+  const end=()=>{if(fired)return;fired=true;cleanup();stopProj();introHold=false;{const cv=$('#cine');if(cv)cv.play().catch(()=>{})}intro.classList.add('out');if(!location.hash)scrollTo({top:0,left:0,behavior:'instant'});go();setTimeout(()=>{intro.hidden=true;intro.classList.remove('out')},650)};
   const reelReady=()=>{const v=$('#cine');return !v||v.readyState>=3};
   const tapRoll=()=>{if(rolling||fired)return;unlock();if(soundOn){projector();autoAt=Infinity;at(900,roll)}else roll()};
   const onKey=e=>{if(e.key==='Escape'){end();return}
@@ -157,11 +164,17 @@ const CUES=[[0,"Face Value","Streaming on Canvas. A makeup artist's road to New 
 [22.5,"Demo Day","Ten episodes shot at Harvard in four days. Directed by Nivedkrishna Thavarayil."],
 [28.667,"Chicks in Finance","Money, explained by the women who know it. Directed by Nivedkrishna Thavarayil."]];
 const cine=$('#cine');let cueI=-1;
-cine.addEventListener('timeupdate',()=>{const t=cine.currentTime;let i=0;CUES.forEach((c,k)=>{if(t>=c[0])i=k});if(i!==cueI){cueI=i;$('#nowt').textContent=CUES[i][1];$('#capt').textContent=CUES[i][1];$('#capc').lastChild.textContent=CUES[i][2]}});
+cine.addEventListener('timeupdate',()=>{const t=cine.currentTime;let i=0;CUES.forEach((c,k)=>{if(t>=c[0])i=k});if(i!==cueI){cueI=i;$('#nowt').textContent=CUES[i][1];$('#capt').textContent=CUES[i][1];$('#capc').lastChild.textContent=CUES[i][2];fcSync()}});
+/* the phone cut on the right has its own order of shows; the caption inside the phone follows whichever film is showing */
+const FCUES=[[0,"Face Value"],[1.75,"Taser Fight Championship"],[3.375,"Dear NYC"],[5.333,"Red Flags"],[7.5,"Demo Day"],[8.5,"Chicks in Finance"],[11.5,null]];
+const fcap=$('#fcap'),fcapt=$('#fcapt');let fvOn=false,fcName='';
+function fcSync(){if(!fcap)return;let n;if(fvOn){const t=$('#feedv').currentTime;n=null;FCUES.forEach(c=>{if(t>=c[0])n=c[1]})}else n=CUES[Math.max(cueI,0)][1];
+  if(n!==fcName){fcName=n;if(n)fcapt.textContent=n;fcap.classList.toggle('off',!n)}}
+$('#feedv').addEventListener('timeupdate',()=>{if(fvOn)fcSync()});
 /* only decode the hero films while they're on screen, so the rest of the page scrolls smoothly */
 let stageOn=true,feedWant=false;const fv=$('#feedv');
 const syncFeed=()=>{if(stageOn&&feedWant){if(!fv.getAttribute('src')&&fv.dataset.src){fv.poster=fv.dataset.poster;fv.src=fv.dataset.src}if(fv.paused)fv.play().catch(()=>{})}else if(!fv.paused)fv.pause()};
-new IntersectionObserver(es=>es.forEach(e=>{stageOn=e.isIntersecting;if(stageOn)cine.play().catch(()=>{});else cine.pause();syncFeed()})).observe($('#stage'));
+new IntersectionObserver(es=>es.forEach(e=>{stageOn=e.isIntersecting;if(stageOn){if(!introHold)cine.play().catch(()=>{})}else cine.pause();syncFeed()})).observe($('#stage'));
 fv.pause();
 
 /* ---------- hero reframe ----------
@@ -178,7 +191,7 @@ const LR=(a,b,t)=>({x:L(a.x,b.x,t),y:L(a.y,b.y,t),w:L(a.w,b.w,t),h:L(a.h,b.h,t)}
 const cover=(w,h,a)=>Math.max(w,h*a);
 const f2=n=>Math.round(n*100)/100;
 let ticking=false,lastP=-1,force=true;
-const E={pin:$('#pin'),hc:$('#hcopy'),nowc:$('#nowc'),shade:$('#shade'),cc:$('#capc'),r1:$('#rt1'),r2:$('#rt2'),tbl:$('#tbl'),fv:$('#feedv'),tw:$('#two'),sh:$('#fshadow')};
+const E={pin:$('#pin'),hc:$('#hcopy'),nowc:$('#nowc'),fc:$('#fcap'),shade:$('#shade'),cc:$('#capc'),r1:$('#rt1'),r2:$('#rt2'),tbl:$('#tbl'),fv:$('#feedv'),tw:$('#two'),sh:$('#fshadow')};
 /* each film with its shape (width / height); read from the file once it loads */
 const FILMS=[[cine,1280/536],[fv,9/16]];
 let G=null,DKY=[];
@@ -188,7 +201,8 @@ const measure=()=>{
   const sb=stage.getBoundingClientRect();
   const A={x:0,y:0,w:W,h:Hh};
   const cw=mob?W*.94:Math.min(W*.84,1500),C={w:cw,h:cw/2.39};C.x=(W-C.w)/2;C.y=mob?Hh*.38:(Hh-C.h)/2-Hh*.03;
-  const bh=Math.min(Hh*.76,700),B={h:bh,w:bh*9/16};B.x=Math.max(W*.6,W-B.w-W*.12);B.y=(Hh-B.h)/2+10;
+  /* the phone never runs off a tall, narrow screen (an iPad held upright) */
+  const bh=Math.min(Hh*.76,700,W*.42*16/9),B={h:bh,w:bh*9/16};B.x=Math.min(Math.max(W*.6,W-B.w-W*.12),W-B.w-16);B.y=(Hh-B.h)/2+10;
   /* each film sits at its own shape, centred and filling the full frame; scrolling only scales it */
   const V=FILMS.map(([v,a0])=>{const a=v.videoWidth&&v.videoHeight?v.videoWidth/v.videoHeight:a0;
     const w0=cover(W+2,Hh+2,a),h0=w0/a;const s=v.style;s.left=f2((W-w0)/2)+'px';s.top=f2((Hh-h0)/2)+'px';s.width=f2(w0)+'px';s.height=f2(h0)+'px';s.right=s.bottom='auto';
@@ -198,12 +212,16 @@ const measure=()=>{
   if(!mob){E.r2.style.left=f2(B.x+12)+'px';E.r2.style.top=f2(B.y+12)+'px';
     const tw=E.tw.style;tw.left='max(5vw,24px)';tw.top='50%';tw.width=f2(Math.min(B.x-W*.1,560))+'px';tw.transform='translateY(-50%)';
     if(E.sh){const s=E.sh.style;s.left=f2(B.x)+'px';s.top=f2(B.y)+'px';s.width=f2(B.w)+'px';s.height=f2(B.h)+'px'}}
-  G={W,Hh,mob,A,C,B,V,top:sb.top+scrollY,h:stage.offsetHeight};
+  if(E.fc&&!mob)E.fc.style.maxWidth=f2(B.w-32)+'px';
+  G={W,Hh,mob,A,C,B,V,top:sb.top+scrollY,h:stage.offsetHeight,pad:mob?14:Math.max(W*.04,16),ny:mob?76:84};
   DKY=DK.map(el=>{const b=el.getBoundingClientRect();return [b.top+scrollY,b.bottom+scrollY]});force=true};
 const place=(R,rad)=>{const {W,Hh}=G;
   frame.style.clipPath=`inset(${f2(R.y)}px ${f2(W-R.x-R.w)}px ${f2(Hh-R.y-R.h)}px ${f2(R.x)}px round ${f2(rad)}px)`;
   const cx=f2(R.x+R.w/2-W/2),cy=f2(R.y+R.h/2-Hh/2);
-  G.V.forEach(([v,w0,a])=>{v.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${(cover(R.w+2,R.h+2,a)/w0).toFixed(4)})`})};
+  G.V.forEach(([v,w0,a])=>{v.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${(cover(R.w+2,R.h+2,a)/w0).toFixed(4)})`});
+  /* "Now playing" rides the frame's top corner (never under the header); the phone caption rides its bottom */
+  E.nowc.style.transform=`translate3d(${f2(R.x+R.w-G.pad)}px,${f2(Math.max(R.y+G.pad,G.ny))}px,0) translateX(-100%)`;
+  if(E.fc&&!G.mob)E.fc.style.transform=`translate3d(${f2(R.x+18)}px,${f2(R.y+R.h-18)}px,0) translateY(-100%)`};
 function upd(){ticking=false;if(!G)return;
   const {W,Hh,mob,A,C,B}=G,y=scrollY;
   const tot=G.h-Hh,p=reduce||tot<=0?0:cl((y-G.top)/tot);
@@ -214,8 +232,8 @@ function upd(){ticking=false;if(!G)return;
   if(mob){
     place(LR(A,C,ease(cl(p/.6))),L(0,10,ss(.35,.6,p)));
     const k=cl(p/.22);E.hc.style.opacity=1-k;E.hc.style.transform=`translate3d(0,${f2(-k*30)}px,0)`;E.hc.style.visibility=k>=1?'hidden':'visible';
-    E.nowc.style.opacity=.85*(1-k);E.shade.style.opacity=1-ss(.05,.3,p);
-    const co=ss(.48,.62,p);E.cc.style.opacity=co;E.r1.style.opacity=co;
+    const co=ss(.42,.56,p);E.nowc.style.opacity=(.9*(1-co)).toFixed(3);E.shade.style.opacity=1-ss(.05,.3,p);
+    E.cc.style.opacity=co;E.r1.style.opacity=co;
     E.r2.style.opacity=0;E.tbl.style.opacity=0;E.fv.style.opacity=0;E.tw.style.opacity=0;E.tw.style.pointerEvents='none';
     if(feedWant){feedWant=false;syncFeed()}
     return}
@@ -227,12 +245,13 @@ function upd(){ticking=false;if(!G)return;
   /* the drop shadow waits where the phone lands, and fades up as the frame arrives */
   if(E.sh)E.sh.style.opacity=ss(.74,.9,p);
   const k=cl(p/.16);E.hc.style.opacity=1-k;E.hc.style.transform=`translate3d(0,${f2(-k*40)}px,0)`;E.hc.style.visibility=k>=1?'hidden':'visible';
-  E.nowc.style.opacity=.85*(1-k);
+  E.nowc.style.opacity=(.9*(1-ss(.27,.35,p))).toFixed(3);
   E.shade.style.opacity=1-ss(.06,.28,p);
   const co=ss(.27,.35,p)*(1-ss(.5,.58,p));E.cc.style.opacity=co;E.r1.style.opacity=co;
   E.r2.style.opacity=ss(.82,.92,p);
   E.tbl.style.opacity=ss(.55,.8,p);
   E.fv.style.opacity=ss(.62,.82,p);{const w=p>.5;if(w!==feedWant){feedWant=w;syncFeed()}}
+  if(E.fc){E.fc.style.opacity=ss(.55,.65,p).toFixed(3);const on=p>.72;if(on!==fvOn){fvOn=on;fcSync()}}
   E.tw.style.opacity=ss(.8,.93,p);E.tw.style.pointerEvents=p>.85?'auto':'none';
 }
 const nm=$('#name');const DK=[...document.querySelectorAll('.dark')];

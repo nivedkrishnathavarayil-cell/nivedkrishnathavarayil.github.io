@@ -881,3 +881,41 @@ html.yt-open{overflow:hidden}
 .door .acts2{margin:auto 0 0}
 .door-mail{grid-column:1/-1;margin:2px 0 0;color:var(--mute);font-size:15px}
 .fin .doors{margin:4px 0 36px}
+
+/* ---------- opening titles, smooth on every phone ----------
+   site.js pushes each line into camera with a plain scale, so the titles live in a flat layer the
+   graphics chip just moves. The title widens with a transform instead of re-setting its type on
+   every frame, and the light sweep holds still while the titles push in. */
+.cam{perspective:none}
+.credit{transform-style:flat}
+.intro .credit .by,.intro .credit .nm{will-change:transform}
+.credit .nm .rf{font-stretch:64%;transform-origin:50% 50%}
+.intro .nm .rf{transform:scaleX(.875);transition:opacity .9s ease,filter 1.25s cubic-bezier(.2,.7,.1,1),transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.intro.s2 .nm .rf{transform:none}
+.intro.rolling .credit .nm .rf>span{animation-play-state:paused}
+/* phones: focus comes in with light and scale, not blur, and nothing blended sits over the moving titles */
+@media (hover:none),(max-width:759px){
+  .intro .rf{filter:none}
+  .intro .by .rf{transform:translateY(.35em);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.1,1)}
+  .intro.s1 .by .rf{transform:none}
+  .intro .nm .rf{transform:scaleX(.875) scale(.96)}
+  .intro .credit .nm .rf>span{filter:none}
+  .intro .grain{display:none}
+  .ghost{mix-blend-mode:normal;will-change:transform,opacity}
+  .ghost.on{animation-name:ghostLite}
+  .flash .leak{mix-blend-mode:normal}
+}
+@keyframes ghostLite{0%{opacity:.85;transform:scale(1)}35%{opacity:.5}100%{opacity:0;transform:scale(1.1)}}
+@media (hover:none),(max-width:759px){.intro.s1 .by .rf,.intro.s2 .nm .rf{filter:none}}
+
+/* ---------- the reel always says what's playing ----------
+   "Now playing" rides the top corner of the frame as it shrinks, the caption under the strip takes
+   over, and on a laptop the 9:16 phone carries its own title. All three move with transforms only. */
+.nowc{left:0;top:0;right:auto;will-change:transform,opacity;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+@media (max-width:759px){.nowc{display:block;font-size:12px}.nowc b{font-size:15px}}
+.fcap{position:absolute;left:0;top:0;margin:0;opacity:0;color:#fff;pointer-events:none;will-change:transform,opacity;font-size:13px;line-height:1.3;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.fcap b{display:block;font-family:Anybody,"Arial Narrow",sans-serif;font-stretch:115%;font-size:19px;font-weight:800;line-height:1.1}
+.fcap span{display:block;opacity:.8;margin-top:3px}
+.fcap b,.fcap span{transition:opacity .3s}
+.fcap.off b,.fcap.off span{opacity:0}
+@media (max-width:759px){.fcap{display:none}}
