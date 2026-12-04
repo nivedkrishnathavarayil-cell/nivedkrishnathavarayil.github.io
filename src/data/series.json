@@ -36,11 +36,16 @@
   "fmt": "Thriller, 4 episodes",
   "role": "Director",
   "city": "Baltimore",
-  "st": "Coming soon",
+  "st": "Streaming",
+  "live": 1,
   "vid": "/media/tfc_card.mp4?v=2",
   "poster": "/media/tfc_card.jpg?v=2",
   "log": "A fictional thriller set inside a real Taser Fight Championship night. Real fighters play themselves, and a masked man in the crowd writes the story.",
   "note": "Shot inside a live event in Baltimore, with real fighters. The real championship agreed to co-post the series on its own Instagram.",
+  "link": [
+   "Watch on Canvas",
+   "https://www.canvasott.com/video/cmx1jqt3s0ggjs60end1on6l2"
+  ],
   "slug": "taser-fight-championship",
   "cr": "Produced by Abhinav Singla."
  },
