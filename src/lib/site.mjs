@@ -141,7 +141,7 @@ export const SERIES_CREDITS = {
   'demo-day': 'produced by and starring Abhinav Singla, shot by Kais Vasaya',
   'dear-nyc': 'with Ruhani Sharma',
   'red-flags': 'with creator Robert Maxwell',
-  'taser-fight-championship': 'shot at a live fight event in Baltimore',
+  'taser-fight-club': 'shot at a live fight event in Baltimore',
 };
 const kindOf = (fmt) => String(fmt || 'series').split(',')[0].trim().toLowerCase();
 const aOrAn = (w) => (/^[aeiou]/i.test(w) ? 'an' : 'a');

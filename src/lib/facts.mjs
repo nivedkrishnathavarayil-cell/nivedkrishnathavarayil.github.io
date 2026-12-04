@@ -8,7 +8,7 @@ export const FACTS = [
   ],
   [
     'What has he directed?',
-    'More than twelve short-form series for Canvas, including Face Value, Red Flags, Dear NYC, Taser Fight Championship and Demo Day, shot across New York, Boston, Baltimore, San Francisco and Los Angeles. His short films include The Last Pizza, Agent X, Before We Leave, Unspoken Distance and Frames of Silence, and he was director of photography on Love Is Stronger Than Hate, which won Best Costume Design at the Follow Your Heart Film Festival.',
+    'More than twelve short-form series for Canvas, including Face Value, Red Flags, Dear NYC, Taser Fight Club and Demo Day, shot across New York, Boston, Baltimore, San Francisco and Los Angeles. His short films include The Last Pizza, Agent X, Before We Leave, Unspoken Distance and Frames of Silence, and he was director of photography on Love Is Stronger Than Hate, which won Best Costume Design at the Follow Your Heart Film Festival.',
   ],
   [
     'What marketing campaigns has he run?',

@@ -158,7 +158,7 @@ $('#again').addEventListener('click',()=>window.replayOpening());
 
 /* ---------- reel credits: the reel names what's playing ---------- */
 const CUES=[[0,"Face Value","Streaming on Canvas. A makeup artist's road to New York Fashion Week. Directed by Nivedkrishna Thavarayil."],
-[7.833,"Taser Fight Championship","Streaming on Canvas. A thriller shot inside a real fight night in Baltimore. Directed by Nivedkrishna Thavarayil."],
+[7.833,"Taser Fight Club","Streaming on Canvas. A thriller shot inside a real fight night in Baltimore. Directed by Nivedkrishna Thavarayil."],
 [13.125,"Dear NYC","Streaming on Canvas. A five-episode New York romance with Ruhani Sharma. Written and directed by Nivedkrishna Thavarayil."],
 [19,"Red Flags","A short-form series on love and lies in New York, starring creator Robert Maxwell. Directed by Nivedkrishna Thavarayil."],
 [22.5,"Demo Day","Ten episodes shot at Harvard in four days. Directed by Nivedkrishna Thavarayil."],
@@ -166,7 +166,7 @@ const CUES=[[0,"Face Value","Streaming on Canvas. A makeup artist's road to New 
 const cine=$('#cine');let cueI=-1;
 cine.addEventListener('timeupdate',()=>{const t=cine.currentTime;let i=0;CUES.forEach((c,k)=>{if(t>=c[0])i=k});if(i!==cueI){cueI=i;$('#nowt').textContent=CUES[i][1];$('#capt').textContent=CUES[i][1];$('#capc').lastChild.textContent=CUES[i][2];fcSync()}});
 /* the phone cut on the right has its own order of shows; the caption inside the phone follows whichever film is showing */
-const FCUES=[[0,"Face Value"],[1.75,"Taser Fight Championship"],[3.375,"Dear NYC"],[5.333,"Red Flags"],[7.5,"Demo Day"],[8.5,"Chicks in Finance"],[11.5,null]];
+const FCUES=[[0,"Face Value"],[1.75,"Taser Fight Club"],[3.375,"Dear NYC"],[5.333,"Red Flags"],[7.5,"Demo Day"],[8.5,"Chicks in Finance"],[11.5,null]];
 const fcap=$('#fcap'),fcapt=$('#fcapt');let fvOn=false,fcName='';
 function fcSync(){if(!fcap)return;let n;if(fvOn){const t=$('#feedv').currentTime;n=null;FCUES.forEach(c=>{if(t>=c[0])n=c[1]})}else n=CUES[Math.max(cueI,0)][1];
   if(n!==fcName){fcName=n;if(n)fcapt.textContent=n;fcap.classList.toggle('off',!n)}}

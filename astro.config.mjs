@@ -7,5 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   compressHTML: true,
+  // the series was renamed to match its title on Canvas; old links keep working
+  redirects: { '/series/taser-fight-championship/': '/series/taser-fight-club/' },
   integrations: [sitemap({ filter: (p) => !p.includes('/404'), lastmod: new Date() })],
 });
