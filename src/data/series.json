@@ -49,11 +49,16 @@
   "fmt": "Romance, 5 episodes",
   "role": "Writer and director",
   "city": "New York",
-  "st": "Coming soon",
+  "st": "Streaming",
+  "live": 1,
   "vid": "/media/dearnyc_card.mp4?v=2",
   "poster": "/media/dearnyc_card.jpg?v=2",
   "log": "A New York romance in five short episodes, made with actress and creator Ruhani Sharma.",
   "note": "Shot in a day across Manhattan, the subway and the Brooklyn Bridge.",
+  "link": [
+   "Watch on Canvas",
+   "https://www.canvasott.com/video/cmx50m3cz0v3ns60emv3j6ebf"
+  ],
   "slug": "dear-nyc",
   "cr": "With Ruhani Sharma. Produced by Abhinav Singla. Assistant director Nishita. Art by Navya. Director of photography Karun."
  },
