@@ -213,14 +213,18 @@ const measure=()=>{
     const tw=E.tw.style;tw.left='max(5vw,24px)';tw.top='50%';tw.width=f2(Math.min(B.x-W*.1,560))+'px';tw.transform='translateY(-50%)';
     if(E.sh){const s=E.sh.style;s.left=f2(B.x)+'px';s.top=f2(B.y)+'px';s.width=f2(B.w)+'px';s.height=f2(B.h)+'px'}}
   if(E.fc&&!mob)E.fc.style.maxWidth=f2(B.w-32)+'px';
-  G={W,Hh,mob,A,C,B,V,top:sb.top+scrollY,h:stage.offsetHeight,pad:mob?14:Math.max(W*.04,16),ny:mob?76:84};
+  /* "Now playing" sits just under the header, measured, so it never meets the logo or the buttons on any phone */
+  const hb=hd.getBoundingClientRect().bottom;
+  if(mob){E.r1.style.left=f2(C.x+C.w-12)+'px';E.r1.style.transform='translateX(-100%)'}else E.r1.style.transform='';
+  G={W,Hh,mob,A,C,B,V,top:sb.top+scrollY,h:stage.offsetHeight,pad:Math.max(W*.04,16),ny:mob?hb+12:Math.max(84,hb+20)};
   DKY=DK.map(el=>{const b=el.getBoundingClientRect();return [b.top+scrollY,b.bottom+scrollY]});force=true};
 const place=(R,rad)=>{const {W,Hh}=G;
   frame.style.clipPath=`inset(${f2(R.y)}px ${f2(W-R.x-R.w)}px ${f2(Hh-R.y-R.h)}px ${f2(R.x)}px round ${f2(rad)}px)`;
   const cx=f2(R.x+R.w/2-W/2),cy=f2(R.y+R.h/2-Hh/2);
   G.V.forEach(([v,w0,a])=>{v.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${(cover(R.w+2,R.h+2,a)/w0).toFixed(4)})`});
   /* "Now playing" rides the frame's top corner (never under the header); the phone caption rides its bottom */
-  E.nowc.style.transform=`translate3d(${f2(R.x+R.w-G.pad)}px,${f2(Math.max(R.y+G.pad,G.ny))}px,0) translateX(-100%)`;
+  /* phone: under the logo, in line with it and the name; laptop: top right, opposite the name */
+  E.nowc.style.transform=G.mob?`translate3d(${f2(R.x+G.pad)}px,${f2(Math.max(R.y+G.pad,G.ny))}px,0)`:`translate3d(${f2(R.x+R.w-G.pad)}px,${f2(Math.max(R.y+G.pad,G.ny))}px,0) translateX(-100%)`;
   if(E.fc&&!G.mob)E.fc.style.transform=`translate3d(${f2(R.x+18)}px,${f2(R.y+R.h-18)}px,0) translateY(-100%)`};
 function upd(){ticking=false;if(!G)return;
   const {W,Hh,mob,A,C,B}=G,y=scrollY;

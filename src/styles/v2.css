@@ -919,3 +919,6 @@ html.yt-open{overflow:hidden}
 .fcap b,.fcap span{transition:opacity .3s}
 .fcap.off b,.fcap.off span{opacity:0}
 @media (max-width:759px){.fcap{display:none}}
+/* phone: a compact slate under the logo, "Now playing" over the show's name; the caption under the strip carries the credit */
+@media (max-width:759px){.nowc{text-align:left;font-size:11.5px;line-height:1.25}.nowc b{font-size:16px;margin-top:1px}.nowc .nowd{display:none}}
+.ratio{white-space:nowrap}

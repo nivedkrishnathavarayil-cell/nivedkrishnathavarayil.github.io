@@ -3,6 +3,11 @@ import Base from '../layouts/Base.astro';
 import S from '../data/series.json';
 import PRESS from '../data/press.json';
 import { homeBody, statementHTML, brandsHTML, shelfHTML, homeLD, casesHTML, pressHTML } from '../lib/site.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+/* the home script isn't bundled, so its address carries a fingerprint of its contents:
+   after a deploy every browser fetches the new script together with the new styles */
+const SITE_JS = '/js/site.js?v=' + createHash('sha1').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
 
 const html = homeBody
   .replace('<!--STATEMENT-->', statementHTML)
@@ -25,7 +30,7 @@ const html = homeBody
   ]}
 >
   <Fragment set:html={html} />
-  <script is:inline src="/js/site.js"></script>
+  <script is:inline src={SITE_JS}></script>
   <script>
     import '../scripts/motion.js';
   </script>
