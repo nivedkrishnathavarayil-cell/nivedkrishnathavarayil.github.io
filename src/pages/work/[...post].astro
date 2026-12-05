@@ -29,7 +29,12 @@ const more = P.filter((x) => x.slug !== p.slug)
   .slice(0, 3).map((o) => o.x);
 const share = (id, label, compact = false) => shareHTML(url, `${p.title.replace(/\.$/, '')}. ${p.dek}`, { id, label, compact });
 const lead = metaClip(`${p.title.replace(/\.$/, '')}: ${p.dek.replace(/\.$/, '')}. ${first}`);
-const description = lead.endsWith('...') ? metaClip(`${p.dek.replace(/\.$/, '')}. ${first}`) : lead;
+let description = lead.endsWith('...') ? metaClip(`${p.dek.replace(/\.$/, '')}. ${first}`) : lead;
+/* a lead that stops at the dek leaves a thin search snippet; when the opening paragraph
+   names the piece itself and fits whole, it says more on its own */
+const own = metaClip(first);
+if (description.length < 100 && !own.endsWith('...') && own.length > description.length
+  && own.toLowerCase().includes(p.title.replace(/\.$/, '').toLowerCase())) description = own;
 const TEXT = ['p', 'h2', 'quote', 'ul'];
 /* audio player: clock time and a waveform mask drawn from precomputed peaks */
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
