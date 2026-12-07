@@ -14,7 +14,13 @@ const prev = S[(i - 1 + S.length) % S.length];
 const next = S[(i + 1) % S.length];
 const kind = s.fmt.split(',')[0];
 const title = `${s.t} | ${kind} directed by Nivedkrishna Thavarayil`;
-const description = metaClip(`${s.t}: ${s.log}`);
+let description = metaClip(`${s.t}: ${s.log}`);
+/* a one-line logline leaves a thin search snippet; when it does, the page's own format,
+   director and city (shown on the page) fill it out, if the whole sentence fits */
+if (description.length < 100) {
+  const fuller = metaClip(`${description} ${kind} directed by Nivedkrishna Thavarayil in ${s.city}.`);
+  if (!fuller.endsWith('...') && fuller.length > description.length) description = fuller;
+}
 const no = String(i + 1).padStart(2, '0');
 const image = `/og/${s.slug}.jpg`;
 const stills = ST.filter((x) => x.series === s.slug);
