@@ -134,6 +134,43 @@
    "Claude Code",
    "AI agents"
   ],
+  "knowsLanguage": [
+   {
+    "@type": "Language",
+    "name": "Malayalam",
+    "alternateName": "ml"
+   },
+   {
+    "@type": "Language",
+    "name": "English",
+    "alternateName": "en"
+   },
+   {
+    "@type": "Language",
+    "name": "Hindi",
+    "alternateName": "hi"
+   },
+   {
+    "@type": "Language",
+    "name": "Tamil",
+    "alternateName": "ta"
+   },
+   {
+    "@type": "Language",
+    "name": "Kannada",
+    "alternateName": "kn"
+   },
+   {
+    "@type": "Language",
+    "name": "Telugu",
+    "alternateName": "te"
+   },
+   {
+    "@type": "Language",
+    "name": "Sanskrit",
+    "alternateName": "sa"
+   }
+  ],
   "award": [
    "Dean's List, New York Film Academy, 2025"
   ],

@@ -12,7 +12,10 @@
   "wd": "Q142278375",
   "cast": [],
   "note": "Made at the New York Film Academy for $696. On the festival circuit.",
-  "honors": []
+  "honors": [],
+  "ytUp": "2026-06-29T08:52:28-07:00",
+  "ytSecs": 585,
+  "ytUnlisted": true
  },
  {
   "name": "Love Is Stronger Than Hate",
@@ -48,7 +51,9 @@
     "Finalist, Best Student Film, New York International Film Awards, October 2025",
     "https://newyorkinternationalfilmawards.com/wp-content/uploads/sites/10/2025/11/WINNERS-NYIFA-October-2025A.pdf"
    ]
-  ]
+  ],
+  "ytUp": "2026-09-01T16:07:01-07:00",
+  "ytSecs": 636
  },
  {
   "name": "Unspoken Distance",
@@ -75,7 +80,9 @@
     "Official Selection, First-Time Filmmaker Sessions Volume 2, Lift-Off, February 2025",
     "https://filmfreeway.com/Lift-Off-First-Time-Online-Sessions"
    ]
-  ]
+  ],
+  "ytUp": "2025-09-07T19:36:41-07:00",
+  "ytSecs": 158
  },
  {
   "name": "The Last Pizza",
@@ -103,7 +110,9 @@
     "Official Selection, First-Time Filmmaker Sessions Volume 4, Lift-Off, April 2025",
     "https://filmfreeway.com/FirstTimeFilmmakerSessionsByLiftOff"
    ]
-  ]
+  ],
+  "ytUp": "2025-09-07T17:31:19-07:00",
+  "ytSecs": 502
  },
  {
   "name": "Agent X",
@@ -120,7 +129,9 @@
    "Nathan Flores"
   ],
   "note": "Shot on RED Komodo on a studio set built as a cell, at a New York Film Academy production workshop.",
-  "honors": []
+  "honors": [],
+  "ytUp": "2025-09-09T21:51:58-07:00",
+  "ytSecs": 190
  },
  {
   "name": "Before We Leave",
@@ -137,6 +148,8 @@
    "Giulia Mate"
   ],
   "note": "Shot in one day at the New York Film Academy, with a skeleton crew and no budget.",
-  "honors": []
+  "honors": [],
+  "ytUp": "2025-09-07T17:50:01-07:00",
+  "ytSecs": 123
  }
 ]

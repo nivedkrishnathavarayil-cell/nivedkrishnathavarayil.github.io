@@ -281,6 +281,7 @@ export const homeLD = (S) => ({
       ...(f.year ? { dateCreated: f.year } : {}),
       image: `${SITE}/media/${f.img}`,
       ...(f.cast.length ? { actor: f.cast.map((n) => ({ '@type': 'Person', name: n })) } : {}),
+      ...(f.ytUp && !f.ytUnlisted ? { video: ytVideo({ id: f.yt, name: f.name, description: f.description, up: f.ytUp, secs: f.ytSecs, creator: { '@id': `${SITE}/#person` } }) } : {}),
       sameAs: [`https://www.youtube.com/watch?v=${f.yt}`, ...(f.imdb ? [`https://www.imdb.com/title/${f.imdb}/`] : []), ...(f.wd ? [`https://www.wikidata.org/wiki/${f.wd}`] : [])],
     })),
     ...FILMS.filter((f) => f.director).map((f) => ({
@@ -292,10 +293,36 @@ export const homeLD = (S) => ({
       contributor: { '@id': `${SITE}/#person` },
       actor: f.cast.map((n) => ({ '@type': 'Person', name: n })),
       image: `${SITE}/media/${f.img}`,
+      ...(f.ytUp && !f.ytUnlisted ? { video: ytVideo({ id: f.yt, name: f.name, description: f.description || `${f.name}, directed by ${f.director}, with cinematography by Nivedkrishna Thavarayil.`, up: f.ytUp, secs: f.ytSecs }) } : {}),
       sameAs: [`https://www.youtube.com/watch?v=${f.yt}`, `https://www.imdb.com/title/${f.imdb}/`, ...(f.wd ? [`https://www.wikidata.org/wiki/${f.wd}`] : [])],
     })),
+    {
+      ...ytVideo({ ...DIRECTORS_REEL, creator: { '@id': `${SITE}/#person` } }),
+      '@id': `${SITE}/#directors-reel`,
+    },
   ],
 });
+
+/* ---------- a YouTube video as schema.org VideoObject, so search engines can show the films and the reel as videos ---------- */
+const isoDur = (secs) => `PT${Math.floor(secs / 60) ? Math.floor(secs / 60) + 'M' : ''}${secs % 60 ? (secs % 60) + 'S' : ''}`;
+export const ytVideo = ({ id, name, description, up, secs, creator }) => ({
+  '@type': 'VideoObject',
+  name,
+  description,
+  thumbnailUrl: [`https://i.ytimg.com/vi/${id}/hqdefault.jpg`],
+  uploadDate: up,
+  duration: isoDur(secs),
+  embedUrl: `https://www.youtube.com/embed/${id}`,
+  url: `https://www.youtube.com/watch?v=${id}`,
+  ...(creator ? { creator } : {}),
+});
+export const DIRECTORS_REEL = {
+  id: 'bdispkIBVfY',
+  name: "2025 Director's Sizzle Reel, Nivedkrishna Thavarayil",
+  description: 'A 43-second reel of the short films Nivedkrishna Thavarayil directed at the New York Film Academy in 2024 and 2025.',
+  up: '2025-09-09T20:12:43-07:00',
+  secs: 43,
+};
 
 /* ---------- share bar: every case study and article can be passed on ---------- */
 export const shareHTML = (url, title, { label = 'Share this', id = 'share', compact = false } = {}) => {
