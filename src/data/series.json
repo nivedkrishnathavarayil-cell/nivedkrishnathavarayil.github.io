@@ -89,11 +89,17 @@
   "fmt": "Interview series",
   "role": "Director",
   "city": "New York",
-  "st": "Coming soon",
+  "st": "Streaming",
+  "live": 1,
   "vid": "/media/redcarpet_card.mp4?v=2",
   "poster": "/media/redcarpet_card.jpg?v=2",
   "log": "Creators and founders answer one question in 90 seconds on a red carpet, with creator Ilias Anwar.",
-  "slug": "the-red-carpet-show"
+  "link": [
+   "Watch on Canvas",
+   "https://canvasott.com/video/cmxoq3far08lcs60emix80zbn"
+  ],
+  "slug": "the-red-carpet-show",
+  "wd": "Q142614628"
  },
  {
   "t": "Chicks in Finance",
