@@ -244,6 +244,10 @@
   "proofH": "More on it",
   "proof": [
    [
+    "Dhurandhar in New York on Wikidata",
+    "https://www.wikidata.org/wiki/Q142748430"
+   ],
+   [
     "Dhurandhar (2025) on IMDb",
     "https://www.imdb.com/title/tt33014583/"
    ],
@@ -297,6 +301,9 @@
    "alternateName": [
     "Dhurandhar NYC",
     "Dhurandhar V2"
+   ],
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q142748430"
    ],
    "description": "A hybrid live action and AI fan tribute to the 2025 film Dhurandhar, shot in New York and Jersey City with no real guns; every weapon, fire and blast was added with AI after the color grade.",
    "genre": [
