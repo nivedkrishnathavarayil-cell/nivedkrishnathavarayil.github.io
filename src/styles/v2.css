@@ -926,3 +926,7 @@ html.yt-open{overflow:hidden}
 .ratio{white-space:nowrap}
 
 @media (max-width:700px){.cs-films:has(video.wide) figure{flex-basis:88%}}
+/* a landscape lead film on the AI page gets the wider column and keeps its own shape */
+.ai-feat-wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.ai-feat-v video.wide{aspect-ratio:auto;object-fit:contain}
+@media (max-width:700px){.ai-feat-wide{grid-template-columns:1fr}.ai-feat-wide .ai-feat-v{max-width:none}}

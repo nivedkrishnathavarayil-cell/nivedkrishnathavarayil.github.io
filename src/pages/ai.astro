@@ -124,9 +124,9 @@ const ld = {
     </header>
 
     <div class="wrap cs-body">
-      <section class="cs-sec ai-feat" aria-labelledby="latest">
+      <section class={`cs-sec ai-feat${film.w > film.h ? ' ai-feat-wide' : ''}`} aria-labelledby="latest">
         <div class="ai-feat-v">
-          <video controls playsinline preload="none" poster={film.poster} width={film.w} height={film.h} aria-label={film.title}><source src={film.src} type="video/mp4" /></video>
+          <video class={film.w > film.h ? 'wide' : undefined} controls playsinline preload="none" poster={film.poster} width={film.w} height={film.h} aria-label={film.title}><source src={film.src} type="video/mp4" /></video>
         </div>
         <div class="ai-feat-t">
           <h2 class="cs-h" id="latest">Latest: {feat.short}</h2>

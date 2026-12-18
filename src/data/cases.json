@@ -15,17 +15,17 @@
   "client": "A fan tribute made with the [Canvas](https://www.canvasott.com/) team in New York. Not connected to the makers of [Dhurandhar](https://www.imdb.com/title/tt33014583/).",
   "role": "Director. I planned the hybrid workflow, ran the AI tests and directed the shoot. Aslah edits it, grades it and does the AI work.",
   "when": "AI tests on October 22 and 23, 2026. The shoot and the AI pass in December 2026. Still in the edit.",
-  "channels": "A run of teasers and short episodes, starting with the Dhurandhar V2 preview cut",
+  "channels": "A run of teasers and short episodes, starting with the preview cut, Dhurandhar Reimagined in New York",
   "filmsH": "Watch the preview cut",
   "films": [
    {
-    "src": "/media/ai/dhurandhar/preview-v2.mp4",
-    "poster": "/media/ai/dhurandhar/preview-v2-poster.jpg",
+    "src": "/media/ai/dhurandhar/dhurandhar-reimagined-in-new-york.mp4",
+    "poster": "/media/ai/dhurandhar/dhurandhar-reimagined-in-new-york-poster.jpg",
     "w": 1024,
     "h": 768,
     "dur": "PT48S",
-    "title": "Dhurandhar in New York, V2 preview cut: a hybrid AI and live action fan tribute directed by Nivedkrishna Thavarayil",
-    "cap": "Dhurandhar V2, the 48-second preview cut, shown here without sound. Real actors at real New York and Jersey City locations; the guns, fire and smoke are AI, added after the grade."
+    "title": "Dhurandhar Reimagined in New York, the preview cut: a hybrid AI and live action fan tribute directed by Nivedkrishna Thavarayil",
+    "cap": "Dhurandhar Reimagined in New York, the 48-second preview cut. Real actors at real New York and Jersey City locations; the guns, fire and smoke are AI, added after the grade."
    }
   ],
   "brief": [
@@ -115,12 +115,12 @@
    "Cast New York actors and dressed every character for real. Abhinav Singla plays the Ranveer Singh role, Ilyas Anwar plays Major Iqbal, the Arjun Rampal role, and the SP Choudhary Aslam role, Sanjay Dutt's in the film, sits on a BMW.",
    "Shot it in one day of about 19 hours, on Sony in S-Log, with Onil Shah as director of photography: [Domino Park](https://www.wikidata.org/wiki/Q55609822) and DUMBO in Brooklyn, Liberty Tower and Exchange Place in Jersey City, the [Colgate Clock](https://www.wikidata.org/wiki/Q1108243) at night, Lincoln Park and more. About 1 TB of footage.",
    "Aslah cut the previz, graded it, and then ran the AI pass on the graded shots: pistols, rifles, an explosive, fire and smoke.",
-   "Cut the first preview, Dhurandhar V2. More teasers and short episodes are in the edit, and we're still writing scenes for them."
+   "Cut the first preview, Dhurandhar Reimagined in New York. More teasers and short episodes are in the edit, and we're still writing scenes for them."
   ],
   "result": [
    "Zero real guns on set, across a 19-hour shoot at some of the busiest spots in New York and Jersey City.",
    "One rule that made it work: grade first, AI last.",
-   "About 1 TB of footage, and a 48-second preview cut, Dhurandhar V2.",
+   "About 1 TB of footage, and a 48-second preview cut, Dhurandhar Reimagined in New York.",
    "Six finished AI shots so far, below, with more teasers and episodes on the way.",
    "Two AI tests that changed the plan: the beard went back to makeup, and the phone became every gun in the film."
   ],
@@ -300,7 +300,7 @@
    "name": "Dhurandhar in New York",
    "alternateName": [
     "Dhurandhar NYC",
-    "Dhurandhar V2"
+    "Dhurandhar Reimagined in New York"
    ],
    "sameAs": [
     "https://www.wikidata.org/wiki/Q142748430"
