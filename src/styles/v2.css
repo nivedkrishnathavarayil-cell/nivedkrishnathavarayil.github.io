@@ -930,3 +930,9 @@ html.yt-open{overflow:hidden}
 .ai-feat-wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .ai-feat-v video.wide{aspect-ratio:auto;object-fit:contain}
 @media (max-width:700px){.ai-feat-wide{grid-template-columns:1fr}.ai-feat-wide .ai-feat-v{max-width:none}}
+/* landscape film grids (hybrid shoots, tests, preview cuts) run the full width of the page so every frame reads,
+   two to a row, with a lone first film on an odd count taking the whole row; on phones they stack full width */
+.cs-sec>.cs-films:has(video.wide){grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:.8em}
+.cs-sec>.cs-films:has(video.wide) figure:only-child,.cs-sec>.cs-films:has(video.wide) figure:first-child:nth-last-child(odd){grid-column:1/-1}
+.cs-films:has(video.wide) figcaption{font-size:15px}
+@media (max-width:700px){.cs-sec>.cs-films:has(video.wide){display:grid;grid-template-columns:1fr;overflow:visible;margin-inline:0;padding:0;gap:18px}.cs-sec>.cs-films:has(video.wide) figure{flex:none}}
