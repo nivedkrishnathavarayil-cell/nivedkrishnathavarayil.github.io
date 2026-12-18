@@ -40,8 +40,8 @@
    {
     "h": "Test 1: the beard that didn't work",
     "p": [
-     "Before we booked a single location, we tested what AI could carry and what it couldn't. Abhinav Singla, who plays the Ranveer Singh role, sat in for a quick take on a call, with no cigarette and not much of a beard. We ran it through [Higgsfield](https://higgsfield.ai/) to add both.",
-     "The cigarette worked. The beard didn't: it read as painted on, and the eye goes straight to it. That one test set the rule for the whole film. Faces, hair and makeup stay practical. AI only adds things."
+     "Before we booked a single location, we tested what AI could carry and what it couldn't. Abhinav Singla, who plays the Ranveer Singh role, sat in for a quick take on a call, with no cigarette and short hair. We ran it through [Higgsfield](https://higgsfield.ai/) to add the look: a cigarette, long hair, a full beard and wounds.",
+     "The cigarette worked. The beard and hair didn't: they read as painted on, and the eye goes straight to it. That one test set the rule for the whole film. Faces, hair and makeup stay practical. AI only adds things."
     ],
     "vids": [
      {
@@ -59,8 +59,8 @@
       "w": 854,
       "h": 480,
       "dur": "PT5S",
-      "title": "Hybrid filmmaking test by Nivedkrishna Thavarayil: the same take with an AI cigarette and an AI beard, made in Higgsfield",
-      "cap": "The AI pass in Higgsfield: cigarette and full beard added. The cigarette stayed; the beard went back to makeup."
+      "title": "Hybrid filmmaking test by Nivedkrishna Thavarayil: the same take with an AI cigarette, long hair, beard and wounds, made in Higgsfield",
+      "cap": "The AI pass in Higgsfield: cigarette, long hair, full beard and wounds added. The cigarette stayed; hair and beard went back to makeup."
      }
     ]
    },
@@ -168,8 +168,8 @@
       "w": 1280,
       "h": 720,
       "dur": "PT9S",
-      "title": "Dhurandhar in New York: Abhinav Singla as Hamza smokes in front of the Colgate Clock in Jersey City framed by a ring of fire at night, AI fire on live action",
-      "cap": "Night, at the Colgate Clock in Jersey City. AI: the ring of fire."
+      "title": "Dhurandhar in New York: Abhinav Singla as Hamza smokes by the lit Colgate Clock in Jersey City at night as an AI explosion goes off behind him",
+      "cap": "Night, by the Colgate Clock in Jersey City, its red rim lit. AI: the explosion behind him."
      },
      {
       "src": "/media/ai/dhurandhar/shot-1.mp4",
@@ -233,7 +233,7 @@
    {
     "h": "Quick answers",
     "ul": [
-     "**Is this the real Dhurandhar?** No. It's a fan tribute made in New York, not connected to Aditya Dhar, B62 Studios or the film's makers. The film itself is on [IMDb](https://www.imdb.com/title/tt33014583/) and [Wikidata](https://www.wikidata.org/wiki/Q135230927).",
+     "**Is this the real Dhurandhar?** No. It's a fan tribute made in New York, not connected to Aditya Dhar, Jio Studios, B62 Studios or the film's makers. The film itself is on [IMDb](https://www.imdb.com/title/tt33014583/) and [Wikidata](https://www.wikidata.org/wiki/Q135230927).",
      "**Were real guns used?** No. Not a single real or prop gun was on set. Every weapon is AI.",
      "**What AI was used?** Higgsfield, with the Seedance model, for every AI shot, and Claude for planning. The edit and the grade are by hand.",
      "**How long did the shoot take?** One day of about 19 hours, across Brooklyn and Jersey City.",
