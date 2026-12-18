@@ -1,5 +1,388 @@
 [
  {
+  "slug": "dhurandhar-in-new-york",
+  "brand": "Bombay Canvas",
+  "short": "Dhurandhar in New York",
+  "title": "We shot Dhurandhar in New York without a single real gun.",
+  "line": "A hybrid fan tribute to Aditya Dhar's Dhurandhar, shot for real at New York and Jersey City landmarks in one 19-hour day. Every gun, blast and fire was added with AI on top of the graded footage.",
+  "stat": "0 guns",
+  "statCap": "on set in a 19-hour New York shoot. Every weapon is AI.",
+  "statW": "100%",
+  "color": "#4a1a12",
+  "home": false,
+  "ai": true,
+  "date": "2026-12-17",
+  "client": "A fan tribute made with the [Canvas](https://www.canvasott.com/) team in New York. Not connected to the makers of [Dhurandhar](https://www.imdb.com/title/tt33014583/).",
+  "role": "Director. I planned the hybrid workflow, ran the AI tests and directed the shoot. Aslah edits it, grades it and does the AI work.",
+  "when": "AI tests on October 22 and 23, 2026. The shoot and the AI pass in December 2026. Still in the edit.",
+  "channels": "A run of teasers and short episodes, starting with the Dhurandhar V2 preview cut",
+  "filmsH": "Watch the preview cut",
+  "films": [
+   {
+    "src": "/media/ai/dhurandhar/preview-v2.mp4",
+    "poster": "/media/ai/dhurandhar/preview-v2-poster.jpg",
+    "w": 1024,
+    "h": 768,
+    "dur": "PT48S",
+    "title": "Dhurandhar in New York, V2 preview cut: a hybrid AI and live action fan tribute directed by Nivedkrishna Thavarayil",
+    "cap": "Dhurandhar V2, the 48-second preview cut, shown here without sound. Real actors at real New York and Jersey City locations; the guns, fire and smoke are AI, added after the grade."
+   }
+  ],
+  "brief": [
+   "[Dhurandhar](https://www.imdb.com/title/tt33014583/) (2025) is Aditya Dhar's spy action thriller, with Ranveer Singh as Hamza Ali Mazari, Sanjay Dutt as SP Choudhary Aslam, Arjun Rampal as Major Iqbal, Akshaye Khanna as Rehman Dakait and R. Madhavan as Ajay Sanyal. It opened on December 5, 2025.",
+   "We wanted to make our own tribute to it, set in New York, with actors we cast in New York and the city as the backdrop: Brooklyn waterfronts, the Manhattan skyline from Jersey City, Times Square at night.",
+   "The catch is the guns. Dhurandhar runs on pistols, rifles and explosions, and walking a crew with prop guns through Domino Park, DUMBO and Exchange Place is a real risk, to the cast, to the public and to the shoot. So we went hybrid."
+  ],
+  "story": [
+   {
+    "h": "Test 1: the beard that didn't work",
+    "p": [
+     "Before we booked a single location, we tested what AI could carry and what it couldn't. Abhinav Singla, who plays the Ranveer Singh role, sat in for a quick take on a call, with no cigarette and not much of a beard. We ran it through [Higgsfield](https://higgsfield.ai/) to add both.",
+     "The cigarette worked. The beard didn't: it read as painted on, and the eye goes straight to it. That one test set the rule for the whole film. Faces, hair and makeup stay practical. AI only adds things."
+    ],
+    "vids": [
+     {
+      "src": "/media/ai/dhurandhar/test-beard-raw.mp4",
+      "poster": "/media/ai/dhurandhar/test-beard-raw-poster.jpg",
+      "w": 752,
+      "h": 576,
+      "dur": "PT6S",
+      "title": "Hybrid filmmaking test by Nivedkrishna Thavarayil: the raw take of Abhinav Singla on a call, before AI",
+      "cap": "The raw take, October 23, 2026. Abhinav on a call, no cigarette, a short beard."
+     },
+     {
+      "src": "/media/ai/dhurandhar/test-beard-ai.mp4",
+      "poster": "/media/ai/dhurandhar/test-beard-ai-poster.jpg",
+      "w": 854,
+      "h": 480,
+      "dur": "PT5S",
+      "title": "Hybrid filmmaking test by Nivedkrishna Thavarayil: the same take with an AI cigarette and an AI beard, made in Higgsfield",
+      "cap": "The AI pass in Higgsfield: cigarette and full beard added. The cigarette stayed; the beard went back to makeup."
+     }
+    ]
+   },
+   {
+    "h": "Test 2: a phone becomes a gun",
+    "p": [
+     "Next, the weapons. I asked Abhinav to act a shootout holding nothing but his phone, then we gave the same take to Seedance, the realistic motion model inside Higgsfield, twice: once with a pistol, once with an AK-47.",
+     "Both held up. The hands, the recoil and the eyeline were already real, so the AI only had to put metal in his grip. That's when we knew the shoot could happen with no guns on set at all."
+    ],
+    "vids": [
+     {
+      "src": "/media/ai/dhurandhar/test-gun-raw.mp4",
+      "poster": "/media/ai/dhurandhar/test-gun-raw-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT16S",
+      "title": "Hybrid filmmaking test by Nivedkrishna Thavarayil: Abhinav Singla miming a gunfight with a phone, raw camera footage",
+      "cap": "The raw take: a phone, held like a gun."
+     },
+     {
+      "src": "/media/ai/dhurandhar/test-gun-pistol.mp4",
+      "poster": "/media/ai/dhurandhar/test-gun-pistol-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT7S",
+      "title": "Hybrid filmmaking test by Nivedkrishna Thavarayil: the same take with an AI pistol made with Seedance in Higgsfield",
+      "cap": "The same take with an AI pistol, October 22, 2026."
+     },
+     {
+      "src": "/media/ai/dhurandhar/test-gun-ak47.mp4",
+      "poster": "/media/ai/dhurandhar/test-gun-ak47-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT7S",
+      "title": "Hybrid filmmaking test by Nivedkrishna Thavarayil: the same take with an AI AK-47 rifle made with Seedance in Higgsfield",
+      "cap": "The same take with an AI AK-47."
+     }
+    ]
+   },
+   {
+    "h": "The grade problem, and the rule that fixed it",
+    "p": [
+     "We shoot in Sony S-Log, flat and grey on purpose, so the colorist has room later. AI video doesn't come out flat. It comes out finished, with contrast and color already baked in. Put a finished AI gun on flat log footage and then grade the shot, and the gun gets graded twice. It looks pasted on.",
+     "So we flipped the order: shoot in log, cut the previz, grade the footage, and only then add the AI on top of the graded frame. The model sees the final light and color and matches it, and everything sits in the same world."
+    ]
+   }
+  ],
+  "idea": [
+   "Real where it counts, AI where it's dangerous. People, faces, costumes, makeup and the city are all real. The guns, the cigarettes, the explosive, the fire and the smoke are AI.",
+   "Grade first, AI last. That one order of operations is what makes hybrid shots blend instead of looking stuck on."
+  ],
+  "how": [
+   "Planned and curated the whole tribute with Claude first: the beats, the shot list, the locations, and which elements in each shot would be real and which would be AI.",
+   "Ran the AI tests on October 22 and 23, 2026 in [Higgsfield](https://higgsfield.ai/): the beard and cigarette test, then the phone-to-pistol and phone-to-AK-47 tests with [Seedance](https://higgsfield.ai/seedance/2.0).",
+   "Cast New York actors and dressed every character for real. Abhinav Singla plays the Ranveer Singh role, Ilyas Anwar plays Major Iqbal, the Arjun Rampal role, and the SP Choudhary Aslam role, Sanjay Dutt's in the film, sits on a BMW.",
+   "Shot it in one day of about 19 hours, on Sony in S-Log, with Onil Shah as director of photography: [Domino Park](https://www.wikidata.org/wiki/Q55609822) and DUMBO in Brooklyn, Liberty Tower and Exchange Place in Jersey City, the [Colgate Clock](https://www.wikidata.org/wiki/Q1108243) at night, Lincoln Park and more. About 1 TB of footage.",
+   "Aslah cut the previz, graded it, and then ran the AI pass on the graded shots: pistols, rifles, an explosive, fire and smoke.",
+   "Cut the first preview, Dhurandhar V2. More teasers and short episodes are in the edit, and we're still writing scenes for them."
+  ],
+  "result": [
+   "Zero real guns on set, across a 19-hour shoot at some of the busiest spots in New York and Jersey City.",
+   "One rule that made it work: grade first, AI last.",
+   "About 1 TB of footage, and a 48-second preview cut, Dhurandhar V2.",
+   "Six finished AI shots so far, below, with more teasers and episodes on the way.",
+   "Two AI tests that changed the plan: the beard went back to makeup, and the phone became every gun in the film."
+  ],
+  "source": "Source: the production's own camera files, AI test renders and edit, October to December 2026.",
+  "after": [
+   {
+    "h": "The AI shots",
+    "p": [
+     "Six finished shots from the shoot. In every one, the people, the costumes, the makeup and the location are real. What's marked AI was added after the grade."
+    ],
+    "vids": [
+     {
+      "src": "/media/ai/dhurandhar/shot-2.mp4",
+      "poster": "/media/ai/dhurandhar/shot-2-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT6S",
+      "title": "Dhurandhar in New York: the SP Choudhary Aslam character sits on a BMW under a bridge in the fog, a hybrid AI shot directed by Nivedkrishna Thavarayil",
+      "cap": "The SP Choudhary Aslam role, Sanjay Dutt's in the film, on the hood of a BMW under a bridge in the fog."
+     },
+     {
+      "src": "/media/ai/dhurandhar/shot-4.mp4",
+      "poster": "/media/ai/dhurandhar/shot-4-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT8S",
+      "title": "Dhurandhar in New York: Abhinav Singla as Hamza fires a pistol at Exchange Place, Jersey City, an AI gun on live action footage",
+      "cap": "Abhinav Singla in the Ranveer Singh role at Exchange Place, Jersey City. AI: the pistol and the muzzle flash."
+     },
+     {
+      "src": "/media/ai/dhurandhar/shot-5.mp4",
+      "poster": "/media/ai/dhurandhar/shot-5-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT4S",
+      "title": "Dhurandhar in New York: Ilyas Anwar as Major Iqbal fires a rifle with fires burning around him in DUMBO, an AI rifle and AI fire on live action",
+      "cap": "Ilyas Anwar in the Major Iqbal role, Arjun Rampal's in the film, shot near DUMBO. AI: the rifle and the fires."
+     },
+     {
+      "src": "/media/ai/dhurandhar/shot-6.mp4",
+      "poster": "/media/ai/dhurandhar/shot-6-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT9S",
+      "title": "Dhurandhar in New York: Abhinav Singla as Hamza smokes in front of the Colgate Clock in Jersey City framed by a ring of fire at night, AI fire on live action",
+      "cap": "Night, at the Colgate Clock in Jersey City. AI: the ring of fire."
+     },
+     {
+      "src": "/media/ai/dhurandhar/shot-1.mp4",
+      "poster": "/media/ai/dhurandhar/shot-1-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT4S",
+      "title": "Dhurandhar in New York: Abhinav Singla as Hamza in the tall grass at dusk, a hybrid AI action shot",
+      "cap": "Dusk, in the tall grass."
+     },
+     {
+      "src": "/media/ai/dhurandhar/shot-3.mp4",
+      "poster": "/media/ai/dhurandhar/shot-3-poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "dur": "PT5S",
+      "title": "Dhurandhar in New York: close-up of a hand holding a lit explosive by the water, an AI prop on a real hand",
+      "cap": "A real hand, an AI explosive with a lit fuse."
+     }
+    ]
+   },
+   {
+    "h": "What is hybrid filmmaking?",
+    "p": [
+     "Hybrid filmmaking mixes live action and AI generated video in the same shot. You film real people at real locations, then use AI video models to add what would be dangerous, expensive or impossible to have on set: weapons, explosions, fire, crowds, weather, set extensions, a different time of day.",
+     "It isn't the same as a fully AI film. The performances, the faces, the light and the places are real, so it keeps the texture of cinema. AI does what VFX used to do on a much bigger budget, in hours instead of weeks.",
+     "For independent filmmakers, micro drama studios and brands, it changes what a small crew can attempt. A shootout in New York with no permits for prop guns. A car chase without closing a street. A period piece without building the period."
+    ]
+   },
+   {
+    "h": "How to use AI in a film without it looking fake",
+    "ul": [
+     "**Keep faces and hair real.** AI beards, wigs and skin still read as painted on. Do them with makeup.",
+     "**Grade before you add AI.** Shoot log, cut, grade, then generate on top of the graded shot so the AI matches the final color and light.",
+     "**Give the AI a real performance.** An actor miming with a phone gives you real hands, recoil and eyeline. The model only has to add the object.",
+     "**Test before the shoot day.** Two days of tests told us what to shoot practically and what to leave for AI, before we spent a single location.",
+     "**Use AI for what's risky, not for everything.** Guns, fire and blasts are where AI saves you time, money and danger. People are where it costs you belief.",
+     "**Label it.** Say what's AI and what's real. Audiences forgive VFX; they don't forgive being fooled."
+    ]
+   },
+   {
+    "h": "The AI video tools, and what we used",
+    "p": [
+     "We made every AI shot in [Higgsfield](https://higgsfield.ai/), a creative suite that runs several AI video models in one place, using [Seedance](https://higgsfield.ai/seedance/2.0), ByteDance's model, the one Higgsfield points to for realistic human motion. Higgsfield also runs Google's Veo, OpenAI's Sora, Kling and Wan, and different shots suit different models: Kling for longer or multi-shot clips, Veo for big outdoor scenes, Sora for its own cinematic look.",
+     "[Claude](https://claude.ai/) planned the film with me: the beats, the shot list, the locations and the real or AI split for every shot. The cut and the grade are done by hand, by Aslah. For other projects I also use [ElevenLabs](https://elevenlabs.io/) for voice and [Claude Code](https://claude.com/product/claude-code) to build scenes and edits, all on [my AI work page](/ai/)."
+    ]
+   },
+   {
+    "h": "Cast and crew",
+    "ul": [
+     "**Director:** Nivedkrishna Thavarayil",
+     "**Hamza (the Ranveer Singh role):** Abhinav Singla, founder of [Canvas](https://www.canvasott.com/)",
+     "**Major Iqbal (the Arjun Rampal role):** Ilyas Anwar",
+     "**SP Choudhary Aslam (the Sanjay Dutt role):** cast in New York",
+     "**Director of photography:** Onil Shah",
+     "**Editor, colorist and AI artist:** Aslah",
+     "**Team:** the Bombay Canvas crew in New York",
+     "**AI:** [Higgsfield](https://higgsfield.ai/) with [Seedance](https://higgsfield.ai/seedance/2.0); planning with [Claude](https://claude.ai/)"
+    ]
+   },
+   {
+    "h": "Quick answers",
+    "ul": [
+     "**Is this the real Dhurandhar?** No. It's a fan tribute made in New York, not connected to Aditya Dhar, B62 Studios or the film's makers. The film itself is on [IMDb](https://www.imdb.com/title/tt33014583/) and [Wikidata](https://www.wikidata.org/wiki/Q135230927).",
+     "**Were real guns used?** No. Not a single real or prop gun was on set. Every weapon is AI.",
+     "**What AI was used?** Higgsfield, with the Seedance model, for every AI shot, and Claude for planning. The edit and the grade are by hand.",
+     "**How long did the shoot take?** One day of about 19 hours, across Brooklyn and Jersey City.",
+     "**What is hybrid filmmaking?** Real actors and locations, with AI adding what's dangerous or expensive to film. There's a fuller answer above.",
+     "**Can you do this for my film or brand?** Yes. Action without the risk, product shots without the set, locations without the permit. [Book a 30-minute call](https://calendly.com/nivedkrishnathavarayil/30min), DM [@thava.studio](https://www.instagram.com/thava.studio/), or see [all my AI work](/ai/)."
+    ]
+   }
+  ],
+  "lessonH": "What I'd tell any filmmaker trying AI",
+  "lesson": "Let the camera do the people and let AI do the props. The moment we kept faces real and graded before adding anything, the AI stopped looking like AI.",
+  "proofH": "More on it",
+  "proof": [
+   [
+    "Dhurandhar (2025) on IMDb",
+    "https://www.imdb.com/title/tt33014583/"
+   ],
+   [
+    "Dhurandhar on Wikidata",
+    "https://www.wikidata.org/wiki/Q135230927"
+   ],
+   [
+    "Higgsfield, the AI video suite we used",
+    "https://higgsfield.ai/"
+   ],
+   [
+    "Seedance on Higgsfield",
+    "https://higgsfield.ai/seedance/2.0"
+   ],
+   [
+    "Canvas, the streaming app our team makes series for",
+    "https://www.canvasott.com/"
+   ],
+   [
+    "All my AI work",
+    "/ai/"
+   ]
+  ],
+  "cta": {
+   "h": "Want action without the risk?",
+   "p": "Hybrid shoots for films, micro dramas and brands: real people and real places, with AI for the guns, the fire, the crowds and the impossible.",
+   "links": [
+    [
+     "Book a 30-minute call",
+     "https://calendly.com/nivedkrishnathavarayil/30min"
+    ],
+    [
+     "DM @thava.studio",
+     "https://ig.me/m/thava.studio"
+    ],
+    [
+     "Email me",
+     "mailto:nivedkrishnathavarayil@gmail.com"
+    ],
+    [
+     "See all my AI work",
+     "/ai/"
+    ]
+   ]
+  },
+  "ld": {
+   "@type": "Movie",
+   "@id": "https://nivedkrishnathavarayil.com/work/dhurandhar-in-new-york/#film",
+   "name": "Dhurandhar in New York",
+   "alternateName": [
+    "Dhurandhar NYC",
+    "Dhurandhar V2"
+   ],
+   "description": "A hybrid live action and AI fan tribute to the 2025 film Dhurandhar, shot in New York and Jersey City with no real guns; every weapon, fire and blast was added with AI after the color grade.",
+   "genre": [
+    "Action",
+    "Thriller",
+    "Fan film"
+   ],
+   "director": {
+    "@id": "https://nivedkrishnathavarayil.com/#person"
+   },
+   "actor": [
+    {
+     "@type": "PerformanceRole",
+     "actor": {
+      "@type": "Person",
+      "name": "Abhinav Singla"
+     },
+     "characterName": "Hamza Ali Mazari"
+    },
+    {
+     "@type": "PerformanceRole",
+     "actor": {
+      "@type": "Person",
+      "name": "Ilyas Anwar"
+     },
+     "characterName": "Major Iqbal"
+    }
+   ],
+   "contributor": [
+    {
+     "@type": "Person",
+     "name": "Onil Shah",
+     "jobTitle": "Director of photography"
+    },
+    {
+     "@type": "Person",
+     "name": "Aslah",
+     "jobTitle": "Editor, colorist and AI artist"
+    }
+   ],
+   "isBasedOn": {
+    "@type": "Movie",
+    "name": "Dhurandhar",
+    "sameAs": [
+     "https://www.imdb.com/title/tt33014583/",
+     "https://www.wikidata.org/wiki/Q135230927"
+    ],
+    "director": {
+     "@type": "Person",
+     "name": "Aditya Dhar"
+    },
+    "datePublished": "2025-12-05"
+   },
+   "locationCreated": [
+    {
+     "@type": "Place",
+     "name": "Domino Park, Brooklyn",
+     "sameAs": "https://www.wikidata.org/wiki/Q55609822"
+    },
+    {
+     "@type": "Place",
+     "name": "DUMBO, Brooklyn"
+    },
+    {
+     "@type": "Place",
+     "name": "Exchange Place, Jersey City"
+    },
+    {
+     "@type": "Place",
+     "name": "Colgate Clock, Jersey City",
+     "sameAs": "https://www.wikidata.org/wiki/Q1108243"
+    },
+    {
+     "@type": "Place",
+     "name": "Lincoln Park, Jersey City"
+    }
+   ],
+   "keywords": "hybrid filmmaking, AI filmmaking, AI VFX, AI in film, Higgsfield, Seedance, AI video, fan film, Dhurandhar, Ranveer Singh, New York filmmaker, Jersey City, live action and AI",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "United States"
+   },
+   "url": "https://nivedkrishnathavarayil.com/work/dhurandhar-in-new-york/"
+  }
+ },
+ {
   "slug": "chekhovs-gun-in-3d",
   "brand": "F24foster",
   "short": "Chekhov's gun in 3D",

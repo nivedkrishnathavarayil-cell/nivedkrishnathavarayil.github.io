@@ -37,6 +37,7 @@ const secHTML = (st, id) =>
   (st.q ? `<figure class="cs-pull"><blockquote class="d">${esc(st.q[0])}</blockquote><figcaption><b>${esc(st.q[1])}</b>, ${esc(st.q[2])}</figcaption></figure>` : '') +
   (st.reels ? `<ul class="cs-reels" style="--n:${Math.min(st.reels.length, 4)}">${st.reels.map(reelLI).join('')}</ul>` : '') +
   (st.gal ? galHTML(st.gal) : '') +
+  (st.vids ? `<div class="cs-films cs-vids" style="--n:${st.vids[0].w > st.vids[0].h && st.vids.length % 2 === 0 ? 2 : Math.min(st.vids.length, 3)}">` + st.vids.map((f) => `<figure><video${f.w > f.h ? ' class="wide"' : ''} controls playsinline muted loop preload="none" poster="${f.poster}" width="${f.w}" height="${f.h}" aria-label="${esc(f.title)}"><source src="${f.src}" type="video/mp4" /></video><figcaption>${md(f.cap)}</figcaption></figure>`).join('') + `</div>` : '') +
   `</section>`;
 const mentions = (p) => JSON.stringify(p.body).includes(`/work/${c.slug}/`);
 const reads = P.filter((p) => (p.related === c.slug || mentions(p)) && !c.proof.some((x) => x[1].includes(p.slug)));
@@ -46,6 +47,8 @@ const ch = c.chart;
 const pct = (v, rows) => `${((v / Math.max(...rows.map((r) => r[1]))) * 100).toFixed(2)}%`;
 const title = `${c.short} case study | Nivedkrishna Thavarayil, Creative Strategist`;
 const description = metaClip(`${c.title} ${c.stat} ${c.statCap}. ${c.line}`);
+/* every self-hosted video on the page: the top films, then any inside long-form sections */
+const allVids = [...(c.films || []), ...[...stories, ...(c.after || [])].flatMap((st) => st.vids || [])];
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -62,10 +65,10 @@ const ld = {
       inLanguage: 'en',
       datePublished: c.date || '2026-11-15',
       mainEntityOfPage: url,
-      ...(c.films ? { video: c.films.map((f, k) => ({ '@id': `${url}#video${k + 1}` })) } : {}),
+      ...(allVids.length ? { video: allVids.map((f, k) => ({ '@id': `${url}#video${k + 1}` })) } : {}),
     },
     /* self-hosted films get VideoObject data so they can show up in Google video results */
-    ...(c.films || []).map((f, k) => ({
+    ...allVids.map((f, k) => ({
       '@type': 'VideoObject',
       '@id': `${url}#video${k + 1}`,
       name: f.title,
@@ -85,6 +88,8 @@ const ld = {
         { '@type': 'ListItem', position: 3, name: c.short, item: url },
       ],
     },
+    /* optional extra structured data a case carries itself, such as the film it makes */
+    ...(c.ld ? [c.ld] : []),
     PERSON,
   ],
 };
@@ -129,7 +134,7 @@ const ld = {
             <div class="cs-films" style={`--n:${Math.min(c.films.length, 3)}`}>
               {c.films.map((f) => (
                 <figure>
-                  <video controls playsinline preload="none" poster={f.poster} width={f.w} height={f.h} aria-label={f.title}><source src={f.src} type="video/mp4" /></video>
+                  <video class={f.w > f.h ? 'wide' : undefined} controls playsinline preload="none" poster={f.poster} width={f.w} height={f.h} aria-label={f.title}><source src={f.src} type="video/mp4" /></video>
                   <figcaption set:html={md(f.cap)} />
                 </figure>
               ))}

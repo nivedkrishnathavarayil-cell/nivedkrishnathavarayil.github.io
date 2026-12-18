@@ -14,11 +14,16 @@ const items = [
   ...C.filter((c) => c.ai).map((c) => ({ kind: 'case', slug: c.slug, color: c.color, label: `Case study, ${c.brand}`, stat: c.stat, cap: c.statCap, title: c.title, date: c.date || '2026-11-15' })),
   ...P.filter((p) => p.ai).map((p) => ({ kind: p.format, slug: p.slug, color: p.color, label: `${FORMAT[p.format]}, ${p.topic}`, title: p.title, dek: p.dek, img: cardImg(p), pos: cardPos(p), imgAlt: p.cover && p.cover.alt, read: p.read, date: p.date })),
 ].sort((a, b) => b.date.localeCompare(a.date));
-const feat = C.find((c) => c.slug === 'chekhovs-gun-in-3d');
+const feat = C.find((c) => c.slug === 'dhurandhar-in-new-york');
 const film = feat.films[0];
 
 /* what I make with it: the name people search for, one line, and where the proof lives */
 const services = [
+  {
+    name: 'Hybrid filmmaking: live action plus AI',
+    line: 'Real actors at real locations, with AI video adding what is dangerous or costly to put on set: guns, explosions, fire, smoke and crowds. Shot in log, graded first, AI last, so it blends.',
+    proof: [['Dhurandhar in New York, shot with zero real guns', '/work/dhurandhar-in-new-york/']],
+  },
   {
     name: '3D explainer and previs reels',
     line: 'Scenes written as code in three.js with licensed 3D models, built first as a clay previs to lock the story, then finished in the look you want: painted, cinematic or clean.',
@@ -57,7 +62,8 @@ const kit = [
   ['Sketchfab', 'https://sketchfab.com/', 'licensed 3D models, credited in every post'],
   ['Mixamo', 'https://www.mixamo.com/', 'rigged figures for people'],
   ['ElevenLabs', 'https://elevenlabs.io/', 'voice cloning and narration'],
-  ['Higgsfield', 'https://higgsfield.ai/', 'AI video and animation'],
+  ['Higgsfield', 'https://higgsfield.ai/', 'AI video in one place: Seedance, Kling, Veo, Sora and Wan'],
+  ['Seedance', 'https://higgsfield.ai/seedance/2.0', 'realistic human motion for hybrid shots, inside Higgsfield'],
   ['Premiere Pro', 'https://www.adobe.com/products/premiere.html', 'the edit, with agents wired in'],
   ['Gemini', 'https://gemini.google.com/', 'reading which hooks are working'],
   ['Directure AI', 'https://directureai.com/', 'shoot planning for Canvas series'],
@@ -70,7 +76,7 @@ const ld = {
       '@id': url,
       url,
       name: 'AI video production by Nivedkrishna Thavarayil',
-      description: '3D explainer reels, voice cloning, AI-run content pages and AI-planned shoots by Nivedkrishna Thavarayil, a director and creative strategist in New York.',
+      description: 'Hybrid live action and AI filmmaking, 3D explainer reels, voice cloning, AI-run content pages and AI-planned shoots by Nivedkrishna Thavarayil, a director and creative strategist in New York.',
       about: { '@id': PERSON['@id'] },
       mainEntity: {
         '@type': 'ItemList',
@@ -81,7 +87,7 @@ const ld = {
       '@type': 'Service',
       '@id': `${url}#service`,
       name: 'AI video production',
-      serviceType: ['3D explainer videos', 'Film previs', 'AI voiceover and voice cloning', 'AI content systems for social media', 'Short-form video production'],
+      serviceType: ['Hybrid filmmaking (live action and AI)', 'AI VFX for film', '3D explainer videos', 'Film previs', 'AI voiceover and voice cloning', 'AI content systems for social media', 'Short-form video production'],
       provider: { '@id': PERSON['@id'] },
       areaServed: ['New York City', 'New Jersey', 'Los Angeles', 'San Francisco', 'Worldwide'],
       url,
@@ -98,8 +104,8 @@ const ld = {
 };
 ---
 <Base
-  title="AI video production: 3D explainers, voice cloning, AI-run pages | Nivedkrishna Thavarayil"
-  description="AI work by Nivedkrishna Thavarayil, director and creative strategist in New York: 3D explainer reels written as code with Claude, cloned-voice narration, AI-run Instagram pages and AI-planned shoots."
+  title="AI filmmaking and AI video production: hybrid shoots, 3D explainers, voice cloning | Nivedkrishna Thavarayil"
+  description="AI work by Nivedkrishna Thavarayil, director and creative strategist in New York: hybrid live action and AI shoots, 3D explainer reels written as code with Claude, cloned-voice narration, AI-run Instagram pages and AI-planned shoots."
   ogTitle="AI video, made by a director"
   image="/og/ai.jpg"
   imageAlt="AI work by Nivedkrishna Thavarayil: the same Jaws scene as clay previs, painted 3D and cinematic 3D, a great white shark biting an air tank, and a look test of three 3D styles"
@@ -113,7 +119,7 @@ const ld = {
       <a class="sx-back" href="/work/">All work</a>
       <p class="cs-kick">AI work</p>
       <h1 class="d sx-t cs-t">AI video, made by a director.</h1>
-      <p class="cs-line">3D explainer reels written as code, voiceovers in a cloned voice, Instagram pages that run on a system and shoots planned in a day. I write, direct and make the calls. The tools do the heavy lifting, and every piece here shows how it was made.</p>
+      <p class="cs-line">Hybrid live action and AI shoots, 3D explainer reels written as code, voiceovers in a cloned voice, Instagram pages that run on a system and shoots planned in a day. I write, direct and make the calls. The tools do the heavy lifting, and every piece here shows how it was made.</p>
       <p class="acts2"><a class="btn solid2" href={CAL}>Book a 30-minute call</a><a class="btn" href={DM}>DM @thava.studio</a></p>
     </header>
 
@@ -179,6 +185,7 @@ const ld = {
         <div class="cs-txt">
           <ul class="cs-list">
             <li><strong>Director first.</strong> I write the story and make every call on the look and the sound. The tools build what I describe, and I cut what doesn't work.</li>
+            <li><strong>Real where it counts.</strong> On hybrid shoots, people, faces, makeup and locations stay real, and AI only adds what's risky to film. Shoot log, grade first, add AI last.</li>
             <li><strong>Cheap first, then finished.</strong> A clay previs locks the story, the camera and the timing before any time goes into the final look.</li>
             <li><strong>Licensed and labeled.</strong> Every 3D model is licensed and credited, and every cloned voice goes out with the platform's AI label.</li>
             <li><strong>Human touch where it counts.</strong> The ideas, the jokes and the taste are mine. AI is how one person makes what used to need a team.</li>
@@ -197,6 +204,7 @@ const ld = {
           <ul class="cs-list">
             <li><strong>Who makes this?</strong> Nivedkrishna Thavarayil, a director and creative strategist in New York, through <a href="https://www.instagram.com/thava.studio/">Thava Studio</a>. I direct short-form series for Canvas and run campaigns for brands; AI is part of how I work, not all of it.</li>
             <li><strong>How fast is it?</strong> The <a href="/work/chekhovs-gun-in-3d/">Chekhov's gun reel</a> went from the first clay previs render to a finished cinematic reel in about ten hours.</li>
+            <li><strong>What is hybrid filmmaking?</strong> Filming real actors at real places, then using AI video models such as Seedance, Kling or Veo to add weapons, fire, crowds or effects. <a href="/work/dhurandhar-in-new-york/">Dhurandhar in New York</a> was shot with zero real guns this way.</li>
             <li><strong>Is the voice real?</strong> It's a clone. My pages use a clone of my own voice; on client work it's the client's own voice, cloned with their OK. It always goes out labeled as AI.</li>
             <li><strong>Can you make one for my brand or my film?</strong> Yes. <a href={CAL}>Book a 30-minute call</a>, DM <a href={DM}>@thava.studio</a> on Instagram, or email <a href="mailto:nivedkrishnathavarayil@gmail.com">nivedkrishnathavarayil@gmail.com</a>.</li>
           </ul>
