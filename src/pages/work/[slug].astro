@@ -45,8 +45,11 @@ const share = (id, label, compact = false) => shareHTML(url, `${c.title} A case 
 const fmt = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : `${n}`);
 const ch = c.chart;
 const pct = (v, rows) => `${((v / Math.max(...rows.map((r) => r[1]))) * 100).toFixed(2)}%`;
-const title = `${c.short} case study | Nivedkrishna Thavarayil, Creative Strategist`;
-const description = metaClip(`${c.title} ${c.stat} ${c.statCap}. ${c.line}`);
+const title = c.seoTitle || `${c.short} case study | Nivedkrishna Thavarayil, Creative Strategist`;
+const description = c.seoDesc || metaClip(`${c.title} ${c.stat} ${c.statCap.replace(/\.$/, '')}. ${c.line}`);
+/* a "Quick answers" list written as **Question?** answer also goes out as FAQPage data for search and AI answers */
+const plain = (x) => x.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
+const faq = [...stories, ...(c.after || [])].flatMap((st) => (st.ul || []).map((x) => x.match(/^\*\*(.+?\?)\*\*\s*(.+)$/)).filter(Boolean));
 /* every self-hosted video on the page: the top films, then any inside long-form sections */
 const allVids = [...(c.films || []), ...[...stories, ...(c.after || [])].flatMap((st) => st.vids || [])];
 const ld = {
@@ -65,6 +68,7 @@ const ld = {
       inLanguage: 'en',
       datePublished: c.date || '2026-11-15',
       mainEntityOfPage: url,
+      ...(c.keywords ? { keywords: c.keywords } : {}),
       ...(allVids.length ? { video: allVids.map((f, k) => ({ '@id': `${url}#video${k + 1}` })) } : {}),
     },
     /* self-hosted films get VideoObject data so they can show up in Google video results */
@@ -88,6 +92,7 @@ const ld = {
         { '@type': 'ListItem', position: 3, name: c.short, item: url },
       ],
     },
+    ...(faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faq.map((m) => ({ '@type': 'Question', name: plain(m[1]), acceptedAnswer: { '@type': 'Answer', text: plain(m[2]) } })) }] : []),
     /* optional extra structured data a case carries itself, such as the film it makes */
     ...(c.ld ? [c.ld] : []),
     PERSON,
