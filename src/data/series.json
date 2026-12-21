@@ -23,13 +23,19 @@
   "fmt": "Romance series",
   "role": "Director",
   "city": "New York",
-  "st": "Coming soon",
+  "st": "Streaming",
+  "live": 1,
   "vid": "/media/redflags_card.mp4?v=2",
   "poster": "/media/redflags_card.jpg?v=2",
   "log": "A short-form series on love and lies in New York, starring creator Robert Maxwell, who has more than a million followers on TikTok.",
   "note": "The trailer premiered to live audiences in San Francisco and Los Angeles in October, and I recut it for launch from what those rooms told us.",
+  "link": [
+   "Watch on Canvas",
+   "https://canvasott.com/video/cmxupbxmq0ayvs60e5p6pvgdv"
+  ],
   "slug": "red-flags",
-  "cr": "With creator Robert Maxwell. Produced by Abhinav Singla. Art by Navya."
+  "cr": "With creator Robert Maxwell. Produced by Abhinav Singla. Art by Navya.",
+  "wd": "Q142850658"
  },
  {
   "t": "Taser Fight Club",
