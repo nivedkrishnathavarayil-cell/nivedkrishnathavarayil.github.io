@@ -3,7 +3,7 @@
   "slug": "dhurandhar-in-new-york",
   "seoTitle": "Dhurandhar in New York: Hybrid AI Filmmaking With Zero Real Guns | Nivedkrishna Thavarayil",
   "seoDesc": "How we shot a Dhurandhar fan film in New York with zero real guns: real actors and locations, AI guns and fire made in Higgsfield with Seedance, added after the grade.",
-  "keywords": "Dhurandhar, Dhurandhar fan film, Dhurandhar in New York, Ranveer Singh, Sanjay Dutt, Arjun Rampal, hybrid filmmaking, AI filmmaking, AI in film, AI VFX, AI guns, AI video, Higgsfield, Seedance, Kling, Veo, Sora, live action and AI, how to use AI in films, New York filmmaker, Jersey City, Domino Park, DUMBO, Colgate Clock, Nivedkrishna Thavarayil, Abhinav Singla, Canvas",
+  "keywords": "Dhurandhar, Dhurandhar fan film, Dhurandhar in New York, Ranveer Singh, Sanjay Dutt, Arjun Rampal, hybrid filmmaking, AI filmmaking, AI in film, AI VFX, AI guns, AI video, Higgsfield, Seedance, Kling, Veo, Sora, Adobe Premiere Pro, Premiere Pro, live action and AI, how to use AI in films, New York filmmaker, Jersey City, Domino Park, DUMBO, Colgate Clock, Nivedkrishna Thavarayil, Abhinav Singla, Canvas",
   "brand": "Bombay Canvas",
   "short": "Dhurandhar in New York",
   "title": "We shot Dhurandhar in New York without a single real gun.",
@@ -117,7 +117,7 @@
    "Ran the AI tests on October 22 and 23, 2026 in [Higgsfield](https://higgsfield.ai/): the beard and cigarette test, then the phone-to-pistol and phone-to-AK-47 tests with [Seedance](https://higgsfield.ai/seedance/2.0).",
    "Cast New York actors and dressed every character for real. Abhinav Singla plays the Ranveer Singh role, Ilyas Anwar plays Major Iqbal, the Arjun Rampal role, and the SP Choudhary Aslam role, Sanjay Dutt's in the film, sits on a BMW.",
    "Shot it in one day of about 19 hours, on Sony in S-Log, with Onil Shah as director of photography: [Domino Park](https://www.wikidata.org/wiki/Q55609822) and DUMBO in Brooklyn, Liberty Tower and Exchange Place in Jersey City, the [Colgate Clock](https://www.wikidata.org/wiki/Q1108243) at night, Lincoln Park and more. About 1 TB of footage.",
-   "Aslah cut the previz, graded it, and then ran the AI pass on the graded shots: pistols, rifles, an explosive, fire and smoke.",
+   "Aslah cut the previz in [Adobe Premiere Pro](https://www.adobe.com/products/premiere.html), graded it, and then ran the AI pass on the graded shots: pistols, rifles, an explosive, fire and smoke.",
    "Cut the first preview, Dhurandhar Reimagined in New York. More teasers and short episodes are in the edit, and we're still writing scenes for them."
   ],
   "result": [
@@ -214,7 +214,7 @@
     "h": "The AI video tools, and what we used",
     "p": [
      "We made every AI shot in [Higgsfield](https://higgsfield.ai/), a creative suite that runs several AI video models in one place, using [Seedance](https://higgsfield.ai/seedance/2.0), ByteDance's model, the one Higgsfield points to for realistic human motion. Higgsfield also runs Google's Veo, OpenAI's Sora, Kling and Wan, and different shots suit different models: Kling for longer or multi-shot clips, Veo for big outdoor scenes, Sora for its own cinematic look.",
-     "[Claude](https://claude.ai/) planned the film with me: the beats, the shot list, the locations and the real or AI split for every shot. The cut and the grade are done by hand, by Aslah. For other projects I also use [ElevenLabs](https://elevenlabs.io/) for voice and [Claude Code](https://claude.com/product/claude-code) to build scenes and edits, all on [my AI work page](/ai/)."
+     "[Claude](https://claude.ai/) planned the film with me: the beats, the shot list, the locations and the real or AI split for every shot. The cut and the grade are done by hand, by Aslah, and the whole film is edited in [Adobe Premiere Pro](https://www.adobe.com/products/premiere.html). For other projects I also use [ElevenLabs](https://elevenlabs.io/) for voice and [Claude Code](https://claude.com/product/claude-code) to build scenes and edits, all on [my AI work page](/ai/)."
     ]
    },
    {
@@ -227,7 +227,8 @@
      "**Director of photography:** Onil Shah",
      "**Editor, colorist and AI artist:** Aslah",
      "**Team:** the Bombay Canvas crew in New York",
-     "**AI:** [Higgsfield](https://higgsfield.ai/) with [Seedance](https://higgsfield.ai/seedance/2.0); planning with [Claude](https://claude.ai/)"
+     "**AI:** [Higgsfield](https://higgsfield.ai/) with [Seedance](https://higgsfield.ai/seedance/2.0); planning with [Claude](https://claude.ai/)",
+     "**Edit:** [Adobe Premiere Pro](https://www.adobe.com/products/premiere.html)"
     ]
    },
    {
@@ -235,7 +236,7 @@
     "ul": [
      "**Is this the real Dhurandhar?** No. It's a fan tribute made in New York, not connected to Aditya Dhar, Jio Studios, B62 Studios or the film's makers. The film itself is on [IMDb](https://www.imdb.com/title/tt33014583/) and [Wikidata](https://www.wikidata.org/wiki/Q135230927).",
      "**Were real guns used?** No. Not a single real or prop gun was on set. Every weapon is AI.",
-     "**What AI was used?** Higgsfield, with the Seedance model, for every AI shot, and Claude for planning. The edit and the grade are by hand.",
+     "**What AI was used?** Higgsfield, with the Seedance model, for every AI shot, and Claude for planning. The edit and the grade are by hand, and the edit is in Adobe Premiere Pro.",
      "**How long did the shoot take?** One day of about 19 hours, across Brooklyn and Jersey City.",
      "**What is hybrid filmmaking?** Real actors and locations, with AI adding what's dangerous or expensive to film. There's a fuller answer above.",
      "**Can you do this for my film or brand?** Yes. Action without the risk, product shots without the set, locations without the permit. [Book a 30-minute call](https://calendly.com/nivedkrishnathavarayil/30min), DM [@thava.studio](https://www.instagram.com/thava.studio/), or see [all my AI work](/ai/)."
@@ -384,7 +385,7 @@
      "name": "Lincoln Park, Jersey City"
     }
    ],
-   "keywords": "hybrid filmmaking, AI filmmaking, AI VFX, AI in film, Higgsfield, Seedance, AI video, fan film, Dhurandhar, Ranveer Singh, New York filmmaker, Jersey City, live action and AI",
+   "keywords": "hybrid filmmaking, AI filmmaking, AI VFX, AI in film, Higgsfield, Seedance, AI video, Adobe Premiere Pro, fan film, Dhurandhar, Ranveer Singh, New York filmmaker, Jersey City, live action and AI",
    "countryOfOrigin": {
     "@type": "Country",
     "name": "United States"
